@@ -29,6 +29,21 @@ public partial class AppShell : Shell
     {
         base.OnNavigated(args);
 
+        // My Career is opened as a pushed page above a Shell tab. If the user
+        // selects another bottom tab while My Career is visible, remove the
+        // pushed page so the newly selected tab is shown instead of My Career.
+        if (args.Source == ShellNavigationSource.ShellItemChanged &&
+            CurrentPage is MyCareerPage)
+        {
+            Dispatcher.Dispatch(async () =>
+            {
+                if (CurrentPage is MyCareerPage)
+                    await Navigation.PopAsync();
+            });
+
+            return;
+        }
+
         // My Career is a pushed page above the current Shell tab. Keep the
         // bottom menu visible, but make all five tabs look unselected while
         // My Career is displayed.
