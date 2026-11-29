@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Android is the first production target in this Play Store preparation branch. -->
-    <TargetFrameworks>net11.0-android36.0</TargetFrameworks>
+    <TargetFrameworks>net11.0-android</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>StudyMap</RootNamespace>
     <UseMaui>true</UseMaui>
