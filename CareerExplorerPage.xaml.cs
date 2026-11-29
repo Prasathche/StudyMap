@@ -15,6 +15,7 @@ public partial class CareerExplorerPage : ContentPage
     private string _selectedCategory = "All";
     private int _visibleCount;
     private Button? _loadMoreButton;
+    private VerticalStackLayout? _loadMoreFooter;
 
     public ObservableCollection<Career> FilteredCareers { get; } = [];
     public ObservableCollection<Career> PopularCareers { get; } = [];
@@ -157,16 +158,19 @@ public partial class CareerExplorerPage : ContentPage
             Margin = new Thickness(0, 8, 0, 24)
         };
 
-        _loadMoreButton.Clicked -= OnLoadMoreClicked;
-        _loadMoreButton.Clicked += OnLoadMoreClicked;
+        if (_loadMoreFooter is null)
+        {
+            _loadMoreButton.Clicked += OnLoadMoreClicked;
+            _loadMoreFooter = new VerticalStackLayout
+            {
+                Children = { _loadMoreButton },
+                HorizontalOptions = LayoutOptions.Fill
+            };
+            CareerCollectionView.Footer = _loadMoreFooter;
+        }
+
         _loadMoreButton.IsVisible = _visibleCount < _filteredCareers.Count;
         _loadMoreButton.Text = $"Load more careers\n{Math.Max(0, _filteredCareers.Count - _visibleCount)} remaining";
-
-        CareerCollectionView.Footer = new VerticalStackLayout
-        {
-            Children = { _loadMoreButton },
-            HorizontalOptions = LayoutOptions.Fill
-        };
     }
 
     private void OnLoadMoreClicked(object? sender, EventArgs e)
