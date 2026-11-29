@@ -6,7 +6,7 @@ This branch is being prepared for Google Play. The current project targets Andro
 
 - .NET SDK 11.0.100 or a later .NET 11 servicing SDK.
 - .NET MAUI 11 Android workload.
-- Android SDK Platform 36 (Android 16), Android SDK Build-Tools, Platform-Tools and an emulator or physical device.
+- Android SDK Platform 37 (Android 17), matching the installed .NET 11 workload, Android SDK Build-Tools, Platform-Tools and an emulator or physical device.
 - JDK 21, as required by the .NET 11 Android workload.
 
 Check the environment:
@@ -24,7 +24,7 @@ Install/repair the Android workload if needed:
 dotnet workload install maui-android
 ```
 
-Use Android Studio SDK Manager to install **Android 16.0 (API 36)** and current Platform-Tools / Build-Tools.
+Use Android Studio SDK Manager to install **Android 17.0 (API 37)** and current Platform-Tools / Build-Tools.
 
 ## Restore and Debug deploy
 
@@ -33,7 +33,7 @@ From the folder containing `StudyMap.csproj`:
 ```powershell
 dotnet workload restore .\StudyMap.csproj
 dotnet restore .\StudyMap.csproj
-dotnet build .\StudyMap.csproj -f net11.0-android36.0 -c Debug -t:Run
+dotnet build .\StudyMap.csproj -f net11.0-android -c Debug -t:Run
 ```
 
 Start the Android emulator first. Verify it is connected:
@@ -49,13 +49,13 @@ Do not publish using the placeholder application ID `com.companyname.studymap`. 
 For a local unsigned/release validation build:
 
 ```powershell
-dotnet publish .\StudyMap.csproj -f net11.0-android36.0 -c Release -p:AndroidPackageFormat=aab
+dotnet publish .\StudyMap.csproj -f net11.0-android -c Release -p:AndroidPackageFormat=aab
 ```
 
 The output is normally under:
 
 ```text
-bin\Release\net11.0-android36.0\
+bin\Release\net11.0-android\
 ```
 
 A Play-ready release must be signed with the upload key and enrolled in Play App Signing. Do not commit the keystore, passwords, signing properties or credentials. Configure signing locally or in a protected CI secret store after the owner has created the upload key.
