@@ -153,8 +153,14 @@ public partial class CareerExplorerPage : ContentPage
         if (_visibleCount >= _filteredCareers.Count)
             return;
 
-        _visibleCount = Math.Min(_visibleCount + PageSize, _filteredCareers.Count);
-        RefreshVisibleCareers();
+        // Append only the next page. Clearing and rebuilding the entire
+        // BindableLayout causes Android's parent ScrollView to jump to the top.
+        var nextVisibleCount = Math.Min(_visibleCount + PageSize, _filteredCareers.Count);
+        for (var index = _visibleCount; index < nextVisibleCount; index++)
+            FilteredCareers.Add(_filteredCareers[index]);
+
+        _visibleCount = nextVisibleCount;
+        UpdateLoadMoreFooter();
     }
 
     private static int GetSearchPriority(Career career, string searchText)
