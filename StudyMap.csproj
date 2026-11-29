@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <!-- Android is the first production target in this Play Store preparation branch. -->
-    <TargetFrameworks>net11.0-android37.0</TargetFrameworks>
+    <TargetFrameworks>net11.0-android36.0</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>StudyMap</RootNamespace>
     <UseMaui>true</UseMaui>
@@ -17,11 +17,6 @@
 
     <!-- .NET MAUI 11 requires Android 7.0 / API 24 or later. -->
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
-
-    <!-- Android 37 target is above Google Play's API 36 minimum for this release window. -->
-    <AndroidPackageFormat>aab</AndroidPackageFormat>
-    <AndroidUseAapt2>true</AndroidUseAapt2>
-    <AndroidLinkMode>SdkOnly</AndroidLinkMode>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
