@@ -14,7 +14,6 @@ public partial class CareerExplorerPage : ContentPage
     private string _searchText = string.Empty;
     private string _selectedCategory = "All";
     private int _visibleCount;
-    private Button? _loadMoreButton;
 
     public ObservableCollection<Career> FilteredCareers { get; } = [];
     public ObservableCollection<Career> PopularCareers { get; } = [];
@@ -145,34 +144,23 @@ public partial class CareerExplorerPage : ContentPage
 
     private void UpdateLoadMoreFooter()
     {
-        _loadMoreButton ??= new Button
-        {
-            BackgroundColor = Color.FromArgb("#17203B"),
-            TextColor = Colors.White,
-            CornerRadius = 14,
-            Padding = new Thickness(22, 10),
-            FontFamily = "OpenSansSemibold",
-            FontSize = 13,
-            HorizontalOptions = LayoutOptions.Center,
-            Margin = new Thickness(0, 8, 0, 24)
-        };
-
-        _loadMoreButton.Clicked -= OnLoadMoreClicked;
-        _loadMoreButton.Clicked += OnLoadMoreClicked;
-        _loadMoreButton.IsVisible = _visibleCount < _filteredCareers.Count;
-        _loadMoreButton.Text = $"Load more careers\n{Math.Max(0, _filteredCareers.Count - _visibleCount)} remaining";
-
-        CareerCollectionView.Footer = new VerticalStackLayout
-        {
-            Children = { _loadMoreButton },
-            HorizontalOptions = LayoutOptions.Fill
-        };
+        LoadMoreButton.IsVisible = _visibleCount < _filteredCareers.Count;
+        LoadMoreButton.Text = $"Load more careers\n{Math.Max(0, _filteredCareers.Count - _visibleCount)} remaining";
     }
 
     private void OnLoadMoreClicked(object? sender, EventArgs e)
     {
-        _visibleCount = Math.Min(_visibleCount + PageSize, _filteredCareers.Count);
-        RefreshVisibleCareers();
+        if (_visibleCount >= _filteredCareers.Count)
+            return;
+
+        // Append only the next page. Clearing and rebuilding the entire
+        // BindableLayout causes Android's parent ScrollView to jump to the top.
+        var nextVisibleCount = Math.Min(_visibleCount + PageSize, _filteredCareers.Count);
+        for (var index = _visibleCount; index < nextVisibleCount; index++)
+            FilteredCareers.Add(_filteredCareers[index]);
+
+        _visibleCount = nextVisibleCount;
+        UpdateLoadMoreFooter();
     }
 
     private static int GetSearchPriority(Career career, string searchText)

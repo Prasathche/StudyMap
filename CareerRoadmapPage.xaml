@@ -38,7 +38,8 @@
                     </Border>
                 </Grid>
 
-                <Button Text="Save Roadmap" Command="{Binding SaveRoadmapCommand}" BackgroundColor="#4A61F8" TextColor="White" CornerRadius="18" Padding="16,12" HorizontalOptions="Fill" FontAttributes="Bold" />
+                <Button Text="Save Roadmap" Command="{Binding SaveRoadmapCommand}" IsEnabled="{Binding HasSelectedCareer}" BackgroundColor="#4A61F8" TextColor="White" CornerRadius="18" Padding="16,12" HorizontalOptions="Fill" FontAttributes="Bold" />
+                <Label Text="{Binding StatusMessage}" TextColor="#16845B" FontSize="13" HorizontalOptions="Center" LineBreakMode="WordWrap" />
 
                 <Border Stroke="#E8E8EA" StrokeThickness="1" BackgroundColor="White" Padding="16">
                     <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>

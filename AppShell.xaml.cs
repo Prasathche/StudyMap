@@ -29,6 +29,25 @@ public partial class AppShell : Shell
     {
         base.OnNavigated(args);
 
+        // My Career is a pushed page above a Shell tab. When a tab is selected,
+        // navigate to that selected Shell location directly. PopAsync can race
+        // with Shell's tab navigation and leave the pushed page visible.
+        if (args.Source == ShellNavigationSource.ShellItemChanged &&
+            CurrentPage is MyCareerPage)
+        {
+            var selectedTabLocation = args.Current?.Location?.OriginalString;
+            if (!string.IsNullOrWhiteSpace(selectedTabLocation))
+            {
+                Dispatcher.Dispatch(async () =>
+                {
+                    if (CurrentPage is MyCareerPage)
+                        await GoToAsync(selectedTabLocation);
+                });
+            }
+
+            return;
+        }
+
         // My Career is a pushed page above the current Shell tab. Keep the
         // bottom menu visible, but make all five tabs look unselected while
         // My Career is displayed.

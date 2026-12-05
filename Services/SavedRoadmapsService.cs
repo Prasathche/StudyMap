@@ -18,13 +18,13 @@ public class SavedRoadmapsService
     public bool IsSaved(string careerId) =>
         !string.IsNullOrWhiteSpace(careerId) && _savedRoadmapIds.Contains(careerId);
 
-    public void Add(string careerId)
+    public bool Add(string careerId)
     {
         if (string.IsNullOrWhiteSpace(careerId))
-            return;
+            return false;
 
         _savedRoadmapIds.Add(careerId);
-        SaveToPreferences();
+        return SaveToPreferences();
     }
 
     public void Remove(string careerId)
@@ -55,15 +55,19 @@ public class SavedRoadmapsService
         }
     }
 
-    private void SaveToPreferences()
+    private bool SaveToPreferences()
     {
         try
         {
-            Preferences.Default.Set(PrefKey, string.Join(',', _savedRoadmapIds));
+            var serialized = string.Join(',', _savedRoadmapIds);
+            Preferences.Default.Set(PrefKey, serialized);
+            var persisted = Preferences.Default.Get(PrefKey, string.Empty);
+            return string.Equals(serialized, persisted, StringComparison.Ordinal);
         }
-        catch
+        catch (Exception ex)
         {
-            // Ignore persistence failures.
+            System.Diagnostics.Debug.WriteLine($"[SavedRoadmapsService] Persistence failed: {ex}");
+            return false;
         }
     }
 }

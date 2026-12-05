@@ -45,6 +45,7 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasSelectedCareer));
             IsSaved = _selectedRoadmap is not null && _savedRoadmapsService.IsSaved(_selectedRoadmap.CareerId);
+            (SaveRoadmapCommand as Command)?.ChangeCanExecute();
             RefreshRoadmap();
         }
     }
@@ -112,7 +113,7 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
     public CareerRoadmapViewModel()
     {
         ViewStageDetailsCommand = new Command<CareerStage>(OnViewStageDetails);
-        SaveRoadmapCommand = new Command(OnSaveRoadmap);
+        SaveRoadmapCommand = new Command(OnSaveRoadmap, CanSaveRoadmap);
         ClearCareerCommand = new Command(ClearCareer);
         InitializeAsync();
     }
@@ -484,23 +485,29 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
         SelectedRoadmap = null;
     }
 
+    private bool CanSaveRoadmap() =>
+        SelectedRoadmap is not null &&
+        !string.IsNullOrWhiteSpace(SelectedRoadmap.CareerId);
+
     private void OnSaveRoadmap()
     {
-        if (SelectedRoadmap is null)
+        if (!CanSaveRoadmap() || SelectedRoadmap is null)
         {
+            StatusMessage = "Select a career before saving its roadmap.";
             return;
         }
 
-        _savedRoadmapsService.Add(SelectedRoadmap.CareerId);
-        IsSaved = true;
-        StatusMessage = "✓ Roadmap saved successfully!";
-
-        MainThread.BeginInvokeOnMainThread(async () =>
+        if (!_savedRoadmapsService.Add(SelectedRoadmap.CareerId))
         {
-            await Task.Delay(2000);
-            StatusMessage = string.Empty;
             IsSaved = false;
-        });
+            StatusMessage = "Unable to save this roadmap. Please try again.";
+            return;
+        }
+
+        IsSaved = _savedRoadmapsService.IsSaved(SelectedRoadmap.CareerId);
+        StatusMessage = IsSaved
+            ? "✓ Roadmap saved successfully!"
+            : "Unable to verify the saved roadmap. Please try again.";
     }
 
     protected void OnPropertyChanged([CallerMemberName] string propertyName = "")

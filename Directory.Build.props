@@ -1,2 +1,6 @@
 <Project>
+  <PropertyGroup>
+    <!-- Keep MAUI package versions aligned with the installed .NET 11 MAUI workload. -->
+    <MauiVersion>11.0.10</MauiVersion>
+  </PropertyGroup>
 </Project>

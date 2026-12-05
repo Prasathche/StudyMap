@@ -86,8 +86,11 @@
 
             <VerticalStackLayout Spacing="10">
                 <Label Text="Careers" Style="{StaticResource SectionTitle}" />
-                <CollectionView x:Name="CareerCollectionView" ItemsSource="{Binding FilteredCareers}" SelectionMode="None">
-                    <CollectionView.ItemTemplate>
+                <!-- BindableLayout avoids nesting a vertical CollectionView inside the page ScrollView. -->
+                <VerticalStackLayout x:Name="CareerListLayout"
+                                     BindableLayout.ItemsSource="{Binding FilteredCareers}"
+                                     Spacing="0">
+                    <BindableLayout.ItemTemplate>
                         <DataTemplate x:DataType="models:Career">
                             <Border Margin="0,0,0,10" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
                                 <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
@@ -99,27 +102,41 @@
                                 </VerticalStackLayout>
                             </Border>
                         </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+                <Button x:Name="LoadMoreButton"
+                        Text="Load more careers"
+                        IsVisible="False"
+                        BackgroundColor="#17203B"
+                        TextColor="White"
+                        CornerRadius="14"
+                        Padding="22,10"
+                        FontFamily="OpenSansSemibold"
+                        FontSize="13"
+                        HorizontalOptions="Center"
+                        Margin="0,8,0,24"
+                        Clicked="OnLoadMoreClicked" />
             </VerticalStackLayout>
 
             <VerticalStackLayout Spacing="10">
                 <Label Text="Popular Careers" Style="{StaticResource SectionTitle}" />
-                <CollectionView ItemsSource="{Binding PopularCareers}" SelectionMode="None" HeightRequest="180">
-                    <CollectionView.ItemsLayout><LinearItemsLayout Orientation="Horizontal" ItemSpacing="12" /></CollectionView.ItemsLayout>
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate x:DataType="models:Career">
-                            <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
-                                <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                <VerticalStackLayout Spacing="8">
-                                    <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
-                                    <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
-                                    <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
-                                </VerticalStackLayout>
-                            </Border>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
-                </CollectionView>
+                <!-- Use a horizontal BindableLayout instead of a CollectionView inside the page ScrollView. -->
+                <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                    <HorizontalStackLayout BindableLayout.ItemsSource="{Binding PopularCareers}" Spacing="12">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Career">
+                                <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                    <VerticalStackLayout Spacing="8">
+                                        <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
+                                        <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
+                                        <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </HorizontalStackLayout>
+                </ScrollView>
             </VerticalStackLayout>
 
         </VerticalStackLayout>
