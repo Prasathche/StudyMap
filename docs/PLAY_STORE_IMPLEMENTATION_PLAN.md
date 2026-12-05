@@ -92,7 +92,9 @@ Prepare app title, short description, full description, icon, feature graphic, p
 ## 5. Decisions / inputs still required from the owner
 
 - Confirm the built package and Play Console use `in.prasathchellappan.studymap`.
-- Developer/publisher name and support email to display in the privacy policy and store listing.
+- Proposed public Google Play developer name: **PCTechLab** (subject to name/trademark availability checks and Play Console acceptance).
+- Support/privacy contact: use the owner's existing Gmail address; exact address still needs to be supplied and verified.
+- Legal publisher identity: confirm the individual or registered entity details required by the Play Console account. The public developer display name does not replace legal verification details.
 - Public HTTPS location where the privacy policy can be hosted.
 - Whether the current bottom navigation must be pixel-identical or may be migrated to a standard supported MAUI Shell tab implementation.
 - Confirmation of the final supported Android minimum version after considering audience and device coverage.
