@@ -416,25 +416,10 @@ public partial class CareerDetailPage : ContentPage
         }
         else
         {
-            FavBtn.Text = "\u2661 Add to Favorites";
+            FavBtn.Text = "\u2661 Add to Favourites";
             FavBtn.BackgroundColor = Colors.White;
             FavBtn.TextColor = Color.FromArgb("#17203B");
         }
-    }
-
-    private void OnSaveCareerClicked(object? sender, EventArgs e)
-    {
-        _vm.SaveCareerCommand.Execute(null);
-        SaveBtn.Text = "\u2713 Saved!";
-        SaveBtn.BackgroundColor = Color.FromArgb("#E8F5E9");
-        SaveBtn.TextColor = Color.FromArgb("#2E7D32");
-        MainThread.BeginInvokeOnMainThread(async () =>
-        {
-            await Task.Delay(2500);
-            SaveBtn.Text = "\U0001f4be Save Career";
-            SaveBtn.BackgroundColor = Colors.White;
-            SaveBtn.TextColor = Color.FromArgb("#17203B");
-        });
     }
 
     private async void OnViewRoadmapClicked(object? sender, EventArgs e)
