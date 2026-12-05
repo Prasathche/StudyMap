@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>StudyMap Privacy Policy — DRAFT</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#596579; --accent:#6546d7; --line:#e5e8ef; --paper:#ffffff; --bg:#f5f6fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:850px; margin:40px auto; padding:0 18px 48px; }
+    article { background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:clamp(22px,5vw,48px); box-shadow:0 8px 30px rgba(25,35,60,.05); }
+    h1 { line-height:1.2; font-size:clamp(2rem,5vw,2.6rem); margin:.2em 0; }
+    h2 { margin:2em 0 .45em; font-size:1.25rem; }
+    p,li { color:#303b50; }
+    a { color:var(--accent); overflow-wrap:anywhere; }
+    .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; }
+    .draft { margin:20px 0; padding:14px 16px; border:1px solid #d89b28; background:#fff8e8; color:#6d4b0b; border-radius:12px; font-weight:650; }
+    .meta { color:var(--muted); font-size:.94rem; }
+    footer { text-align:center; color:var(--muted); font-size:.85rem; padding:18px; }
+    @media(max-width:520px) { main { margin:16px auto; padding:0 10px 28px; } article { border-radius:14px; } }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <div class="eyebrow">PCTechLab · StudyMap</div>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Draft for review · Prepared 6 December 2026</p>
+    <div class="draft">DRAFT — NOT FOR PUBLICATION. This page must not be submitted to Google Play or treated as the final privacy policy until the app's final release build, merged Android manifest, dependencies and data flows have been audited and this document has been approved by the publisher.</div>
+
+    <p>This draft describes the current StudyMap Android implementation as reviewed during Google Play preparation. It is not a guarantee about a future version. The final policy must be updated if the app's behaviour, libraries or services change.</p>
+
+    <h2>1. Publisher and contact</h2>
+    <p>StudyMap is published by PCTechLab, an individual developer's app-publishing name.</p>
+    <p>Privacy and support contact: <a href="mailto:prasath.chellappan@gmail.com">prasath.chellappan@gmail.com</a></p>
+
+    <h2>2. How StudyMap works</h2>
+    <p>StudyMap provides career exploration information and a questionnaire that generates career suggestions. The questionnaire answers are held in the app's active session while the questionnaire is being completed. The reviewed implementation does not save those answers to the app's persistent preferences.</p>
+
+    <h2>3. Information stored on your device</h2>
+    <p>The reviewed Android implementation stores the following app information locally using Android/MAUI application preferences:</p>
+    <ul>
+      <li>IDs of careers you mark as favourites;</li>
+      <li>IDs of up to ten recently viewed careers; and</li>
+      <li>IDs of career roadmaps you save.</li>
+    </ul>
+    <p>The career catalogue is bundled with the app. The reviewed implementation stores career IDs for these features rather than a user account or a profile linked to an identity.</p>
+
+    <h2>4. Information collected or transmitted</h2>
+    <p>The reviewed project files did not identify an account system, app backend, advertising SDK or analytics SDK. The reviewed Android manifest does not explicitly request Internet or network-state permissions. However, this is not yet a complete verification of the final packaged app: Android permissions can be added by dependencies during manifest merging, and runtime behaviour must still be checked.</p>
+    <p>Accordingly, this draft does not make a final claim that the released app collects or transmits no information. That statement may be added only after the final app bundle, dependencies, merged manifest and runtime network activity have been audited.</p>
+
+    <h2>5. Sharing with third parties</h2>
+    <p>No third-party data-sharing service has been confirmed by the review completed so far. The publisher must verify every library, SDK and service included in the release build before completing this section and the Google Play Data safety form.</p>
+
+    <h2>6. Retention and deletion</h2>
+    <p>The locally stored favourites, recent-career IDs and saved-roadmap IDs remain on the device until they are cleared by the app or the app's data is removed. The reviewed implementation does not yet provide a single in-app control to clear all of these items. On Android, a user can clear StudyMap's storage through the device's app settings or uninstall the app; doing so removes the app's local data from that device.</p>
+    <p>Questionnaire answers in the active session are held in memory and are reset when the questionnaire is retaken. The publisher must verify data-clearing behaviour on the final release build.</p>
+
+    <h2>7. Children's privacy</h2>
+    <p>StudyMap is intended for a broad audience that includes students and children. The publisher will review the app's content, design, SDKs and disclosures against Google Play Families requirements and applicable privacy laws before release. Parents or guardians can contact the publisher at the email address above with privacy questions.</p>
+
+    <h2>8. Security</h2>
+    <p>The reviewed Android manifest disables Android's standard app-data backup setting. This must be verified in the final merged manifest and on supported devices. No claim of encryption or any other specific security certification is made in this draft.</p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>This policy will be updated when StudyMap's data practices or relevant app features change. The effective date and version history should be added when the final policy is approved and published.</p>
+
+    <h2>10. Contact</h2>
+    <p>For questions about this draft or StudyMap's privacy practices, contact <a href="mailto:prasath.chellappan@gmail.com">prasath.chellappan@gmail.com</a>.</p>
+  </article>
+  <footer>StudyMap · PCTechLab</footer>
+</main>
+</body>
+</html>
