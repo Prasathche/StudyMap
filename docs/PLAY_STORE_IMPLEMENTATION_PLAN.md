@@ -16,14 +16,13 @@
 The reviewed source currently shows:
 
 - .NET MAUI project targets .NET 8 for Android, iOS and Mac Catalyst, plus Windows on Windows.
-- The project references `Microsoft.Maui.Controls` and `Microsoft.Maui.Controls.Compatibility` through `$(MauiVersion)`, but the repository's `Directory.Build.props` is empty. This matches the reported NU1015 restore failure.
-- The Android custom bottom-navigation implementation derives from `ShellRenderer` and `ShellBottomNavViewAppearanceTracker` in MAUI compatibility namespaces. This is a migration blocker for MAUI 11 because the compatibility package is no longer shipped there.
+- The current project references `Microsoft.Maui.Controls` version `$(MauiVersion)` and `Microsoft.Extensions.Logging.Debug` 11.0.0. `Directory.Build.props` currently pins `MauiVersion` to 11.0.10.
 - Permanent Android application ID approved by the owner: `in.prasathchellappan.studymap`.
 - App version is currently `1.0` with version code `1`.
-- Android manifest explicitly declares INTERNET and ACCESS_NETWORK_STATE and sets `allowBackup=true`.
+- `Platforms/Android/AndroidManifest.xml` explicitly sets `allowBackup=false` and `fullBackupContent=false`; it does not explicitly declare INTERNET or ACCESS_NETWORK_STATE. The merged manifest from an actual Release build has not yet been inspected.
 - Career catalogue is bundled in `Resources/Raw/careers.json`.
 - Favorites, recent careers and saved roadmaps are persisted using MAUI Preferences.
-- No account or backend implementation was identified in the files reviewed. This does not prove that no SDK or other code path transmits data; a full dependency and runtime audit is still required.
+- No account, backend, `HttpClient`, WebView, analytics, Firebase, advertising or crash-reporting implementation was found in the repository source search. The project file declares MAUI Controls and Debug logging packages; the complete transitive dependency list, merged Release manifest and runtime network behaviour remain unverified.
 - A career-information disclaimer control exists. Career salary, demand, course and entrance-exam content still needs a source and accuracy review.
 - No completed privacy policy, terms, support contact, Play listing assets or release-signing setup was identified in the repository.
 
@@ -32,7 +31,7 @@ The reviewed source currently shows:
 - Market: India initially.
 - Audience: all ages. Because children are included, assess the app against Google Play Families requirements and applicable Indian child/privacy requirements. Do not publish an adult-only declaration if the app is designed for children.
 - Monetization: free; no ads; no in-app purchases.
-- Data: local-only. Questionnaire answers and saved preferences should remain on-device. No analytics, crash-reporting, advertising, attribution, remote fonts, embedded browser content or other network SDKs may be introduced without re-evaluating privacy and Data safety disclosures.
+- Data: intended local-only. Questionnaire answers are held in process memory during the assessment and are not persisted by the questionnaire service. Favourite career IDs, recently viewed career IDs (up to 10), and saved-roadmap career IDs are stored in MAUI Preferences. No analytics, crash-reporting, advertising, attribution, remote fonts, embedded browser content or other network SDKs may be introduced without re-evaluating privacy and Data safety disclosures.
 - Publishing: Google Play Android App Bundle (AAB), Play App Signing.
 
 ## 3. Workstreams and required changes
@@ -93,9 +92,9 @@ Prepare app title, short description, full description, icon, feature graphic, p
 
 - Confirm the built package and Play Console use `in.prasathchellappan.studymap`.
 - Proposed public Google Play developer name: **PCTechLab** (subject to name/trademark availability checks and Play Console acceptance).
-- Support/privacy contact: use the owner's existing Gmail address; exact address still needs to be supplied and verified.
-- Legal publisher identity: confirm the individual or registered entity details required by the Play Console account. The public developer display name does not replace legal verification details.
-- Public HTTPS location where the privacy policy can be hosted.
+- Support/privacy contact: **prasath.chellappan@gmail.com** (owner supplied; confirm mailbox access before release).
+- Publisher type: individual developer. Complete Play Console verification with legal identity details; PCTechLab is the public developer display name, not a substitute for legal verification.
+- Privacy policy page drafted at `privacy-policy/index.html` on this branch. GitHub Pages is not enabled; public URL is not yet active.
 - Whether the current bottom navigation must be pixel-identical or may be migrated to a standard supported MAUI Shell tab implementation.
 - Confirmation of the final supported Android minimum version after considering audience and device coverage.
 
