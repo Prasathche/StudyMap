@@ -87,8 +87,10 @@ public partial class MyCareerPage : ContentPage
         if (e.Parameter is not Career career)
             return;
 
+        // CareerRoadmapPage is a top-level Shell tab, so navigate to its
+        // absolute tab route instead of registering it again as a detail route.
         await Shell.Current.GoToAsync(
-            $"{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(career.Id)}");
+            $"//{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(career.Id)}");
     }
 
     private async void OnBackClicked(
