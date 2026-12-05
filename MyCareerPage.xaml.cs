@@ -132,7 +132,7 @@ public partial class MyCareerPage : ContentPage
         if (button.CommandParameter is not Career career)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Remove Career",
             $"Remove \"{career.Name}\" from your saved careers?",
             "Remove",
@@ -156,7 +156,7 @@ public partial class MyCareerPage : ContentPage
         if (button.CommandParameter is not Career career)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Remove Roadmap",
             $"Remove the roadmap for \"{career.Name}\" from your saved roadmaps?",
             "Remove",
