@@ -485,6 +485,11 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
         SelectedRoadmap = null;
     }
 
+    public void ClearStatusMessage()
+    {
+        StatusMessage = string.Empty;
+    }
+
     private bool CanSaveRoadmap() =>
         SelectedRoadmap is not null &&
         !string.IsNullOrWhiteSpace(SelectedRoadmap.CareerId);
