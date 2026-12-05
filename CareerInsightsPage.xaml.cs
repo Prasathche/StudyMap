@@ -226,8 +226,13 @@ public partial class CareerInsightsPage : ContentPage
 
     private async void OnViewRoadmapClicked(object? sender, EventArgs e)
     {
+        if (string.IsNullOrWhiteSpace(_careerId))
+            return;
+
+        // CareerRoadmapPage is a ShellContent in the Plan tab, so navigate
+        // to its absolute Shell route rather than treating it as a pushed route.
         await Shell.Current.GoToAsync(
-            $"{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(_careerId)}");
+            $"//{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(_careerId)}");
     }
 
     private async void OnBackTapped(object? sender, EventArgs e)
