@@ -44,7 +44,7 @@ adb devices
 
 ## Release AAB
 
-Do not publish using the placeholder application ID `com.companyname.studymap`. Replace it with the publisher-approved permanent unique ID first.
+The owner-approved application ID is `in.prasathchellappan.studymap`. Keep this exact ID for all builds and future updates.
 
 For a local unsigned/release validation build:
 
@@ -62,7 +62,7 @@ A Play-ready release must be signed with the upload key and enrolled in Play App
 
 ## Current release blockers
 
-1. Confirm permanent application ID.
+1. Verify the built package ID is `in.prasathchellappan.studymap`.
 2. Confirm publisher name and public support email.
 3. Install and verify the .NET 11 Android workload and Android API 36 on the developer PC.
 4. Run restore and Debug build; fix any compiler/runtime regressions from the MAUI 11 Shell migration.
@@ -74,6 +74,6 @@ A Play-ready release must be signed with the upload key and enrolled in Play App
 ## Notes
 
 - Debug uses APK deployment; Release is configured for AAB.
-- The app currently has a placeholder application ID. It is deliberately not changed without the publisher's confirmation.
+- The permanent application ID is `in.prasathchellappan.studymap`; do not change it after first publication.
 - The old custom Android bottom-navigation renderer was removed because it depended on the MAUI compatibility renderer package. Existing Shell tabs remain, but the old rounded navigation card and custom reselection behavior need visual/functional regression tests and may require a new handler customization.
 - A successful Debug build is not equivalent to Play Store release approval.
