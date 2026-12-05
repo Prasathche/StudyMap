@@ -29,19 +29,31 @@ public partial class AppShell : Shell
     {
         base.OnNavigated(args);
 
-        // My Career is a pushed page above a Shell tab. When a tab is selected,
-        // navigate to that selected Shell location directly. PopAsync can race
-        // with Shell's tab navigation and leave the pushed page visible.
+        // My Career is a pushed page above a Shell tab. When the user selects
+        // a bottom tab, resolve the selected ShellContent from Shell's current
+        // tab hierarchy and navigate to its absolute route. Using the event's
+        // location can retain the pushed My Career route on some Android
+        // navigation paths, causing the Explore tab to reopen My Career.
         if (args.Source == ShellNavigationSource.ShellItemChanged &&
             CurrentPage is MyCareerPage)
         {
-            var selectedTabLocation = args.Current?.Location?.OriginalString;
-            if (!string.IsNullOrWhiteSpace(selectedTabLocation))
+            var selectedTabRoute = CurrentItem?.CurrentItem?.CurrentItem?.Route;
+            if (!string.IsNullOrWhiteSpace(selectedTabRoute))
             {
                 Dispatcher.Dispatch(async () =>
                 {
                     if (CurrentPage is MyCareerPage)
-                        await GoToAsync(selectedTabLocation);
+                    {
+                        try
+                        {
+                            await GoToAsync($"//{selectedTabRoute}");
+                        }
+                        catch (Exception ex)
+                        {
+                            System.Diagnostics.Debug.WriteLine(
+                                $"[AppShell] Failed to switch from My Career to '{selectedTabRoute}': {ex}");
+                        }
+                    }
                 });
             }
 
