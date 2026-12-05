@@ -9,7 +9,7 @@ namespace StudyMap.ViewModels;
 
 /// <summary>
 /// ViewModel for the Career Details screen.
-/// Supports save/favorite toggling, roadmap navigation, and related career display.
+/// Supports favourite toggling, roadmap navigation, and related career display.
 /// </summary>
 public class CareerDetailsViewModel : INotifyPropertyChanged
 {
@@ -21,9 +21,7 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
     // ── Backing fields ───────────────────────────────────────────────
     private Career? _career;
     private bool _isLoading;
-    private bool _isSaved;
     private bool _isFavorite;
-    private string _saveButtonText = "Save Career";
     private string _favoriteButtonText = "Add to Favorites";
     private string _statusMessage = string.Empty;
 
@@ -43,7 +41,6 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
     // ── Commands ─────────────────────────────────────────────────────
     public ICommand ViewRoadmapCommand { get; }
     public ICommand ToggleFavoriteCommand { get; }
-    public ICommand SaveCareerCommand { get; }
     public ICommand NavigateToRelatedCareerCommand { get; }
 
     // ── Bindable properties ──────────────────────────────────────────
@@ -151,18 +148,6 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
 
     public bool IsNotLoading => !_isLoading;
 
-    public bool IsSaved
-    {
-        get => _isSaved;
-        private set
-        {
-            if (_isSaved == value) return;
-            _isSaved = value;
-            SaveButtonText = value ? "✓ Saved!" : "Save Career";
-            OnPropertyChanged();
-        }
-    }
-
     public bool IsFavorite
     {
         get => _isFavorite;
@@ -173,12 +158,6 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
             FavoriteButtonText = value ? "❤ Remove Favorite" : "Add to Favorites";
             OnPropertyChanged();
         }
-    }
-
-    public string SaveButtonText
-    {
-        get => _saveButtonText;
-        private set { if (_saveButtonText != value) { _saveButtonText = value; OnPropertyChanged(); } }
     }
 
     public string FavoriteButtonText
@@ -202,7 +181,6 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
 
         ViewRoadmapCommand             = new Command(async () => await OnViewRoadmap());
         ToggleFavoriteCommand          = new Command(OnToggleFavorite);
-        SaveCareerCommand              = new Command(OnSaveCareer);
         NavigateToRelatedCareerCommand = new Command<string>(async id => await OnNavigateToRelatedCareer(id));
     }
 
@@ -272,20 +250,6 @@ IsFavorite = _favoritesService.IsFavorite(careerId);
             ? "❤ Added to Favorites"
             : "♡ Removed from Favorites");
 }
-
-    private void OnSaveCareer()
-    {
-        if (_career is null) return;
-        IsSaved = true;
-        ShowStatus("✓ Career saved successfully!");
-
-        MainThread.BeginInvokeOnMainThread(async () =>
-        {
-            await Task.Delay(2500);
-            IsSaved = false;
-            StatusMessage = string.Empty;
-        });
-    }
 
     private async Task OnNavigateToRelatedCareer(string? careerId)
     {
