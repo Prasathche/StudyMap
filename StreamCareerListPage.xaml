@@ -88,6 +88,8 @@
             <CollectionView Grid.Row="1"
                             x:Name="CareersCV"
                             SelectionMode="None"
+                            ItemSizingStrategy="MeasureFirstItem"
+                            ItemsUpdatingScrollMode="KeepScrollOffset"
                             VerticalScrollBarVisibility="Never"
                             Margin="0,4,0,0">
 
