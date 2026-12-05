@@ -33,7 +33,7 @@ public partial class AppShell : Shell
         // Each bottom tab is a landing destination. Shell normally restores
         // the last pushed page in a tab's navigation stack when switching
         // tabs. Reset the selected tab to its absolute ShellContent route.
-        var hasCareerQuery = args.Target?.Location?.Query.Contains(
+        var hasCareerQuery = args.Current?.Location?.Query.Contains(
             "careerId=", StringComparison.OrdinalIgnoreCase) == true;
 
         if ((args.Source == ShellNavigationSource.ShellSectionChanged ||
