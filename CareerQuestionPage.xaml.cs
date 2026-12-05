@@ -98,7 +98,7 @@ public partial class CareerQuestionPage : ContentPage
         return card;
     }
 
-    private async Task ShowOptionInfoAsync(CareerQuestionOption option) => await DisplayAlert(option.Text, GetOptionInfo(option), "Got it");
+    private async Task ShowOptionInfoAsync(CareerQuestionOption option) => await DisplayAlertAsync(option.Text, GetOptionInfo(option), "Got it");
 
     private static string GetOptionInfo(CareerQuestionOption option)
     {
