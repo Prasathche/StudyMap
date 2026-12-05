@@ -24,34 +24,42 @@ public partial class AppShell : Shell
         Routing.RegisterRoute(nameof(CareerComparisonPage), typeof(CareerComparisonPage));
     }
 
+    private bool _isResettingTabNavigation;
+
     protected override void OnNavigated(ShellNavigatedEventArgs args)
     {
         base.OnNavigated(args);
 
-        // My Career is a pushed page above a Shell tab. When the user selects
-        // a bottom tab, resolve the selected ShellContent from Shell's current
-        // tab hierarchy and navigate to its absolute route. Using the event's
-        // location can retain the pushed My Career route on some Android
-        // navigation paths, causing the Explore tab to reopen My Career.
-        if (args.Source == ShellNavigationSource.ShellItemChanged &&
-            CurrentPage is MyCareerPage)
+        // Each bottom tab is a landing destination. Shell normally restores
+        // the last pushed page in a tab's navigation stack when switching
+        // tabs. Reset the selected tab to its absolute ShellContent route.
+        if ((args.Source == ShellNavigationSource.ShellSectionChanged ||
+             args.Source == ShellNavigationSource.ShellItemChanged) &&
+            !_isResettingTabNavigation)
         {
             var selectedTabRoute = CurrentItem?.CurrentItem?.CurrentItem?.Route;
+
             if (!string.IsNullOrWhiteSpace(selectedTabRoute))
             {
                 Dispatcher.Dispatch(async () =>
                 {
-                    if (CurrentPage is MyCareerPage)
+                    if (_isResettingTabNavigation)
+                        return;
+
+                    _isResettingTabNavigation = true;
+
+                    try
                     {
-                        try
-                        {
-                            await GoToAsync($"//{selectedTabRoute}");
-                        }
-                        catch (Exception ex)
-                        {
-                            System.Diagnostics.Debug.WriteLine(
-                                $"[AppShell] Failed to switch from My Career to '{selectedTabRoute}': {ex}");
-                        }
+                        await GoToAsync($"//{selectedTabRoute}");
+                    }
+                    catch (Exception ex)
+                    {
+                        System.Diagnostics.Debug.WriteLine(
+                            $"[AppShell] Failed to reset selected tab '{selectedTabRoute}': {ex}");
+                    }
+                    finally
+                    {
+                        _isResettingTabNavigation = false;
                     }
                 });
             }
@@ -59,9 +67,8 @@ public partial class AppShell : Shell
             return;
         }
 
-        // My Career is a pushed page above the current Shell tab. Keep the
-        // bottom menu visible, but make all five tabs look unselected while
-        // My Career is displayed.
+        // My Career is a pushed page rather than a bottom tab. Keep all tabs
+        // visually unselected while it is displayed.
         SetMyCareerTabVisualState(CurrentPage is MyCareerPage);
 
         // Apply the shared navigation treatment after each page is loaded.
