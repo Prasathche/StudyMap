@@ -7,8 +7,9 @@ This document is a drafting aid. It must be completed and checked against the fi
 ## App and publisher
 
 - App name: StudyMap
-- Publisher / legal entity: [OWNER TO PROVIDE]
-- Privacy contact email: [OWNER TO PROVIDE]
+- Public Google Play developer name (proposed): PCTechLab (subject to name/trademark availability checks and Play Console acceptance)
+- Publisher / legal entity for legal disclosures: [OWNER TO CONFIRM; do not assume the public developer name is the legal entity]
+- Privacy contact email: [OWNER TO PROVIDE EXISTING GMAIL ADDRESS]
 - Effective date: [DATE]
 - Public policy URL: [TO BE HOSTED ON A PUBLIC HTTPS PAGE]
 
@@ -44,4 +45,4 @@ The intended architecture is local-only, with no account or backend and no adver
 
 [DESCRIBE HOW POLICY CHANGES WILL BE ANNOUNCED.]
 
-For privacy questions, contact: [OWNER TO PROVIDE]
+For privacy questions, contact: [OWNER TO PROVIDE EXISTING GMAIL ADDRESS]
