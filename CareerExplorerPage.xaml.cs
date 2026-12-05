@@ -45,7 +45,7 @@ public partial class CareerExplorerPage : ContentPage
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine($"[CareerExplorer] {ex}");
-            await DisplayAlert("Career Explorer", "Unable to load careers right now.", "OK");
+            await DisplayAlertAsync("Career Explorer", "Unable to load careers right now.", "OK");
         }
     }
 
@@ -88,7 +88,7 @@ public partial class CareerExplorerPage : ContentPage
     private async void OnHomeTapped(object? sender, TappedEventArgs e)
     {
         try { await Shell.Current.GoToAsync(nameof(MyCareerPage)); }
-        catch (Exception ex) { await DisplayAlert("Navigation Error", ex.ToString(), "OK"); }
+        catch (Exception ex) { await DisplayAlertAsync("Navigation Error", ex.ToString(), "OK"); }
     }
 
     private async void OnMyCareerTapped(object? sender, TappedEventArgs e)
