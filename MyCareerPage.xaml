@@ -28,7 +28,7 @@
             <Border Grid.Column="0" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="16">
                 <VerticalStackLayout HorizontalOptions="Center" Spacing="3">
                     <Label x:Name="CareerCountLabel" Text="0" FontSize="26" FontAttributes="Bold" TextColor="#5B3FD3" HorizontalTextAlignment="Center" />
-                    <Label Text="Saved Careers" FontSize="12" TextColor="#777777" HorizontalTextAlignment="Center" />
+                    <Label Text="Favourite Careers" FontSize="12" TextColor="#777777" HorizontalTextAlignment="Center" />
                 </VerticalStackLayout>
             </Border>
 
@@ -42,7 +42,7 @@
 
         <Grid Grid.Row="2" Padding="20,10" ColumnDefinitions="*,*">
             <Border x:Name="CareersTab" Grid.Column="0" BackgroundColor="#5B3FD3" StrokeThickness="0" StrokeShape="RoundRectangle 12" Margin="0,0,5,0">
-                <Label Text="♥  Saved Careers" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Padding="8" />
+                <Label Text="♥  Favourite Careers" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" Padding="8" />
                 <Border.GestureRecognizers>
                     <TapGestureRecognizer Tapped="OnCareersTabTapped" />
                 </Border.GestureRecognizers>
@@ -92,8 +92,8 @@
                 <Border x:Name="SavedCareersEmptyState" Grid.Row="1" BackgroundColor="White" StrokeThickness="0" StrokeShape="RoundRectangle 18" Padding="25" IsVisible="False">
                     <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="8">
                         <Label Text="♥" FontSize="42" TextColor="#5B3FD3" HorizontalTextAlignment="Center" />
-                        <Label Text="Your saved careers will appear here" FontSize="14" TextColor="#777777" HorizontalTextAlignment="Center" />
-                        <Label Text="Tap the heart on a career to save it." FontSize="12" TextColor="#999999" HorizontalTextAlignment="Center" />
+                        <Label Text="Your favourite careers will appear here" FontSize="14" TextColor="#777777" HorizontalTextAlignment="Center" />
+                        <Label Text="Tap the heart on a career to add it to your favourites." FontSize="12" TextColor="#999999" HorizontalTextAlignment="Center" />
                         <Button Text="Explore Careers" BackgroundColor="#5B3FD3" TextColor="White" CornerRadius="20" HeightRequest="44" Margin="0,8,0,0" Clicked="OnExploreClicked" />
                     </VerticalStackLayout>
                 </Border>
