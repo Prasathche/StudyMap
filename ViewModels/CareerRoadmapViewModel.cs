@@ -42,6 +42,7 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
             }
 
             _selectedRoadmap = value;
+            ClearStatusMessage();
             OnPropertyChanged();
             OnPropertyChanged(nameof(HasSelectedCareer));
             IsSaved = _selectedRoadmap is not null && _savedRoadmapsService.IsSaved(_selectedRoadmap.CareerId);
@@ -483,6 +484,7 @@ public class CareerRoadmapViewModel : INotifyPropertyChanged
     private void ClearCareer()
     {
         SelectedRoadmap = null;
+        ClearStatusMessage();
     }
 
     public void ClearStatusMessage()
