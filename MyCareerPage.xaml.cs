@@ -203,14 +203,9 @@ public partial class MyCareerPage : ContentPage
         object? sender,
         EventArgs e)
     {
-        // My Career is a pushed page. Pop it first so Shell is no longer
-        // sitting on top of the Explore page, then explicitly select the
-        // Explore ShellContent route.
-        if (Shell.Current.CurrentPage is MyCareerPage)
-        {
-            await Shell.Current.Navigation.PopAsync();
-        }
-
+        // Navigate directly to the Explore Shell tab. An explicit PopAsync
+        // before this absolute navigation can race with Shell's own stack
+        // handling and briefly restore the previous tab.
         await Shell.Current.GoToAsync("//Explore");
     }
 }
