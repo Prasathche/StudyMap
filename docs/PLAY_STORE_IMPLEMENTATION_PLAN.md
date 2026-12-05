@@ -18,7 +18,7 @@ The reviewed source currently shows:
 - .NET MAUI project targets .NET 8 for Android, iOS and Mac Catalyst, plus Windows on Windows.
 - The project references `Microsoft.Maui.Controls` and `Microsoft.Maui.Controls.Compatibility` through `$(MauiVersion)`, but the repository's `Directory.Build.props` is empty. This matches the reported NU1015 restore failure.
 - The Android custom bottom-navigation implementation derives from `ShellRenderer` and `ShellBottomNavViewAppearanceTracker` in MAUI compatibility namespaces. This is a migration blocker for MAUI 11 because the compatibility package is no longer shipped there.
-- Android application ID is currently `com.companyname.studymap`; this is a placeholder and must be replaced with a permanent unique ID before first publication.
+- Permanent Android application ID approved by the owner: `in.prasathchellappan.studymap`.
 - App version is currently `1.0` with version code `1`.
 - Android manifest explicitly declares INTERNET and ACCESS_NETWORK_STATE and sets `allowBackup=true`.
 - Career catalogue is bundled in `Resources/Raw/careers.json`.
@@ -48,7 +48,7 @@ The reviewed source currently shows:
 
 ### B. Identity, signing and release version
 
-1. Replace `com.companyname.studymap` with a permanent unique application ID only after the owner confirms the chosen ID.
+1. Application ID approved and set to `in.prasathchellappan.studymap`. Do not change it after first publication.
 2. Confirm the public developer/organisation name and support contact.
 3. Set a release display version such as `1.0.0`; keep Android version code as a positive integer and increment it for every upload.
 4. Create a protected upload keystore locally. Never commit the keystore, passwords, signing properties or service credentials. Use environment variables or an ignored local properties file.
@@ -77,7 +77,7 @@ The reviewed source currently shows:
 
 Prepare app title, short description, full description, icon, feature graphic, phone screenshots, contact details, privacy-policy URL, content rating, target-audience declarations and Data safety answers. Use original screenshots from the final build. Release first to internal testing, then closed testing if required by the developer account, and only then production in India.
 
-## 4. Changes already committed on `playstore-preparation`\n\n- Pinned `MauiVersion` to `11.0.10` in `Directory.Build.props` to resolve the missing package-version property.\n- Changed the Android target to `net11.0-android36.0` and set the MAUI 11 minimum Android API to 24.\n- Removed the obsolete `Microsoft.Maui.Controls.Compatibility` package reference.\n- Removed the custom Android `ShellRenderer` registration and renderer implementation so MAUI 11 uses its native handler-based Shell architecture. The existing five-tab Shell definition and shared XAML colors remain. The prior native rounded-card styling and custom tab reselection behaviour are not yet ported and require device regression testing.\n- Configured Release builds to emit an Android App Bundle while leaving Debug builds suitable for emulator APK deployment.\n- Disabled Android automatic backup and removed the app manifest's explicit INTERNET and ACCESS_NETWORK_STATE permissions. Dependency manifest merging and runtime network use still need auditing.\n- Kept the placeholder application ID intentionally; it is a release blocker pending owner confirmation.\n\n**Validation status:** GitHub source edits are committed, but no local restore/build, emulator run, signed AAB, dependency scan, or Play Console validation has been performed in this environment.\n\n## 5. Proposed implementation sequence
+## 4. Changes already committed on `playstore-preparation`\n\n- Pinned `MauiVersion` to `11.0.10` in `Directory.Build.props` to resolve the missing package-version property.\n- Changed the Android target to `net11.0-android36.0` and set the MAUI 11 minimum Android API to 24.\n- Removed the obsolete `Microsoft.Maui.Controls.Compatibility` package reference.\n- Removed the custom Android `ShellRenderer` registration and renderer implementation so MAUI 11 uses its native handler-based Shell architecture. The existing five-tab Shell definition and shared XAML colors remain. The prior native rounded-card styling and custom tab reselection behaviour are not yet ported and require device regression testing.\n- Configured Release builds to emit an Android App Bundle while leaving Debug builds suitable for emulator APK deployment.\n- Disabled Android automatic backup and removed the app manifest's explicit INTERNET and ACCESS_NETWORK_STATE permissions. Dependency manifest merging and runtime network use still need auditing.\n- Set the owner-approved permanent application ID to `in.prasathchellappan.studymap`; verify the built APK/AAB manifest reports this exact ID.\n\n**Validation status:** GitHub source edits are committed, but no local restore/build, emulator run, signed AAB, dependency scan, or Play Console validation has been performed in this environment.\n\n## 5. Proposed implementation sequence
 
 | Stage | Deliverable | Exit criteria |
 |---|---|---|
@@ -91,7 +91,7 @@ Prepare app title, short description, full description, icon, feature graphic, p
 
 ## 5. Decisions / inputs still required from the owner
 
-- Permanent Android application ID (must be unique and cannot be casually changed after publishing).
+- Confirm the built package and Play Console use `in.prasathchellappan.studymap`.
 - Developer/publisher name and support email to display in the privacy policy and store listing.
 - Public HTTPS location where the privacy policy can be hosted.
 - Whether the current bottom navigation must be pixel-identical or may be migrated to a standard supported MAUI Shell tab implementation.
