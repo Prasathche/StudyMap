@@ -10,8 +10,8 @@
     <Nullable>enable</Nullable>
     <ApplicationTitle>StudyMap</ApplicationTitle>
 
-    <!-- TODO: Replace with the publisher-confirmed permanent application ID before release. -->
-    <ApplicationId>com.companyname.studymap</ApplicationId>
+    <!-- Permanent publisher-approved application ID. Do not change after first Play publication. -->
+    <ApplicationId>in.prasathchellappan.studymap</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
