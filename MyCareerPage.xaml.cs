@@ -201,13 +201,29 @@ public partial class MyCareerPage : ContentPage
         }
     }
 
-    private async void OnExploreClicked(
+    private void OnExploreClicked(
         object? sender,
         EventArgs e)
     {
-        // Navigate directly to the Explore Shell tab. An explicit PopAsync
-        // before this absolute navigation can race with Shell's own stack
-        // handling and briefly restore the previous tab.
-        await Shell.Current.GoToAsync("//Explore");
+        // My Career is pushed on top of the currently selected Shell tab.
+        // Switch the TabBar's selected section directly so the Explore
+        // landing page is shown instead of retaining the pushed My Career page.
+        var tabBar = Shell.Current.Items
+            .OfType<TabBar>()
+            .FirstOrDefault();
+
+        var exploreSection = tabBar?.Items
+            .FirstOrDefault(section =>
+                string.Equals(section.Route, "Explore", StringComparison.Ordinal));
+
+        if (tabBar is null || exploreSection is null)
+        {
+            System.Diagnostics.Debug.WriteLine(
+                "[MyCareerPage] Explore tab could not be found in the Shell TabBar.");
+            return;
+        }
+
+        Shell.Current.CurrentItem = tabBar;
+        tabBar.CurrentItem = exploreSection;
     }
 }
