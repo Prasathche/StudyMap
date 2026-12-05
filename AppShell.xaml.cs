@@ -13,7 +13,6 @@ public partial class AppShell : Shell
         // Modal / pushed routes for stream-based career flow
         Routing.RegisterRoute(nameof(StreamCareerListPage), typeof(StreamCareerListPage));
         Routing.RegisterRoute(nameof(CareerDetailPage), typeof(CareerDetailPage));
-        Routing.RegisterRoute(nameof(CareerRoadmapPage), typeof(CareerRoadmapPage));
         Routing.RegisterRoute(nameof(CareerStageDetailsPage), typeof(CareerStageDetailsPage));
 
         // Pushed routes for the "Not Sure What to Choose" career discovery flow
