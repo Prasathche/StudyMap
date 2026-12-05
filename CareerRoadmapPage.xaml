@@ -76,10 +76,11 @@
                 <DataTemplate x:DataType="models:CareerStage">
                     <Grid Padding="20,0,20,20" ColumnDefinitions="Auto,*" ColumnSpacing="14">
                         <VerticalStackLayout Spacing="10" VerticalOptions="Start" HorizontalOptions="Start">
-                            <Frame BackgroundColor="{Binding AccentColor}" WidthRequest="46" HeightRequest="46" CornerRadius="23" HasShadow="False" Padding="10" VerticalOptions="Start">
+                            <Border BackgroundColor="{Binding AccentColor}" WidthRequest="46" HeightRequest="46" Padding="10" VerticalOptions="Start" StrokeThickness="0">
                                 <Label Text="{Binding Icon}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="22" />
-                            </Frame>
-                            <BoxView Color="#D5D8E8" WidthRequest="2" VerticalOptions="FillAndExpand" HeightRequest="120" HorizontalOptions="Center" />
+                                <Border.StrokeShape><RoundRectangle CornerRadius="23" /></Border.StrokeShape>
+                            </Border>
+                            <BoxView Color="#D5D8E8" WidthRequest="2" VerticalOptions="Fill" HeightRequest="120" HorizontalOptions="Center" />
                         </VerticalStackLayout>
                         <Border Grid.Column="1" BackgroundColor="White" Stroke="#E8E8EA" StrokeThickness="1" Padding="14" HorizontalOptions="Fill" VerticalOptions="Start">
                             <Border.StrokeShape><RoundRectangle CornerRadius="20" /></Border.StrokeShape>
