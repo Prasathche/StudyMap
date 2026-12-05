@@ -35,6 +35,12 @@ public partial class CareerRoadmapPage : ContentPage
         set => _careerId = Uri.UnescapeDataString(value ?? string.Empty);
     }
 
+    protected override void OnDisappearing()
+    {
+        _viewModel.ClearStatusMessage();
+        base.OnDisappearing();
+    }
+
     protected override async void OnAppearing()
     {
         base.OnAppearing();
