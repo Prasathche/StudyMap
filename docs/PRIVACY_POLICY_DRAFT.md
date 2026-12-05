@@ -19,19 +19,19 @@ The product owner intends StudyMap to be available to all age groups, including 
 
 ## Data handled on the device
 
-The repository currently includes a career questionnaire and local preference services for favorites, recently viewed careers and saved roadmaps. The final policy must accurately describe any answers or selections retained on the device, the purpose of each item, how long it remains, and how a user or parent can clear it.
+The reviewed questionnaire service keeps answers in process memory while the assessment is in progress; it does not write them to persistent preferences. Three local preference services persist favourite career IDs, up to ten recently viewed career IDs, and saved-roadmap career IDs. The Android source manifest sets allowBackup=false and fullBackupContent=false. Verify these details against the built Release app and provide a simple in-app clear-data control before release.
 
 ## Data sent off the device
 
-The intended architecture is local-only, with no account or backend and no advertising. This is not a verified statement about the final release until all code, dependencies, SDKs, permissions and runtime network activity have been audited. Do not claim that no data is transmitted until that audit is complete.
+No account, backend, HttpClient, WebView, analytics, Firebase, advertising or crash-reporting implementation was found in the repository source search. The project declares Microsoft.Maui.Controls and Microsoft.Extensions.Logging.Debug packages. The transitive dependency list, merged Release manifest and runtime network activity have not been inspected. Do not claim that no data is transmitted until those checks are complete.
 
 ## Third parties
 
-[OWNER / DEVELOPER TO CONFIRM ALL THIRD-PARTY SDKs, LIBRARIES, SERVICES, AND THEIR DATA PRACTICES. If none are included in the final release, state that only after verification.]
+Repository source review found MAUI Controls and Debug logging as direct package references and no analytics/advertising SDK reference. Confirm the complete transitive dependency/SBOM and generated Android manifest from the Release build before stating which third parties are present or absent.
 
 ## Retention and deletion
 
-[DESCRIBE LOCAL RETENTION, AND PROVIDE CLEAR IN-APP STEPS TO DELETE SAVED PREFERENCES / QUESTIONNAIRE STATE. Confirm Android backup behaviour and whether app uninstall removes all retained data.]
+Local preference keys currently persist until changed or app data is cleared: favorite_career_ids, recently_viewed_career_ids (maximum ten IDs), and saved_roadmap_career_ids. Questionnaire answers are process-memory only. Android source manifest disables backup; verify the merged Release manifest. Add and test a clear-local-data action before publication.
 
 ## Security
 
