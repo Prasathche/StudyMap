@@ -63,7 +63,7 @@ A Play-ready release must be signed with the upload key and enrolled in Play App
 ## Current release blockers
 
 1. Verify the built package ID is `in.prasathchellappan.studymap`.
-2. Confirm publisher name and public support email.
+2. Proposed public developer name is **PCTechLab**, pending availability/trademark checks and Play Console acceptance. Add the owner's existing Gmail address as support contact once the exact address is supplied; do not invent or publish a placeholder email.
 3. Install and verify the .NET 11 Android workload and Android API 36 on the developer PC.
 4. Run restore and Debug build; fix any compiler/runtime regressions from the MAUI 11 Shell migration.
 5. Test the five tabs and pushed-page navigation on emulator and physical devices.
