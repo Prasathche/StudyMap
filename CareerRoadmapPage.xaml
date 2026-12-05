@@ -31,8 +31,8 @@
                         <Label Text="Follow a clear, visual path from school to career success." Style="{StaticResource SubTextStyle}" LineBreakMode="WordWrap" />
                         <Label Text="{Binding SelectedRoadmap.Subtitle}" Style="{StaticResource SubTextStyle}" LineBreakMode="WordWrap" />
                     </VerticalStackLayout>
-                    <Border Grid.Column="1" WidthRequest="42" HeightRequest="42" BackgroundColor="White" Stroke="#EEF0F6" StrokeThickness="1" HorizontalOptions="End" VerticalOptions="Start">
-                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                    <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" WidthRequest="42" HeightRequest="42" StrokeThickness="0" VerticalOptions="Center">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="21" /></Border.StrokeShape>
                         <Label Text="⌂" FontSize="24" FontAttributes="Bold" TextColor="#7C57F5" HorizontalOptions="Center" VerticalOptions="Center" />
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeTapped" /></Border.GestureRecognizers>
                     </Border>
