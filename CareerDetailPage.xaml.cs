@@ -430,8 +430,11 @@ public partial class CareerDetailPage : ContentPage
         // Pass the exact career currently shown on this details page.
         // CareerRoadmapPage uses this id to select the matching roadmap and
         // render the correct career-specific timeline.
+        if (string.IsNullOrWhiteSpace(_careerId))
+            return;
+
         await Shell.Current.GoToAsync(
-            $"{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(_careerId)}");
+            $"//{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(_careerId)}");
     }
 
     private async void OnViewParentInsightsClicked(object? sender, EventArgs e)
