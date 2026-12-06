@@ -45,6 +45,12 @@ public class FavoritesService
         SaveToPreferences();
     }
 
+    public void Clear()
+    {
+        _favoriteIds.Clear();
+        SaveToPreferences();
+    }
+
     public IReadOnlySet<string> GetAll() => _favoriteIds;
 
     private void LoadFromPreferences()
