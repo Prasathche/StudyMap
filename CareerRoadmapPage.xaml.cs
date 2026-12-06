@@ -25,7 +25,7 @@ public partial class CareerRoadmapPage : ContentPage
         _viewModel.ShowMessageAction = async message =>
         {
             if (string.IsNullOrWhiteSpace(message)) return;
-            await DisplayAlert("Saved", message, "OK");
+            await DisplayAlertAsync("Saved", message, "OK");
         };
     }
 
