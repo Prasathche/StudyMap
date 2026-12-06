@@ -322,7 +322,7 @@ public partial class ParentInsightsPage : ContentPage
     {
         if (_selectedForCompare.Count < 2)
         {
-            await DisplayAlert("Compare Careers", "Please select at least 2 careers to compare.", "OK");
+            await DisplayAlertAsync("Compare Careers", "Please select at least 2 careers to compare.", "OK");
             return;
         }
 
