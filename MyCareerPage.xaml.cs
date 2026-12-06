@@ -23,11 +23,21 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
-        // My Career has its own bottom navigation bar. Hide the Shell tab bar
-        // so there is only one menu and none of its tabs appears selected.
-        Shell.SetTabBarIsVisible(this, false);
+        // Reuse the app-wide Shell tab bar so My Career matches every other page.
+        // Neutralize the selected-tab tint while this pushed page is visible.
+        Shell.SetTabBarIsVisible(this, true);
+        Shell.SetTabBarForegroundColor(this, Color.FromArgb("#6F7180"));
+        Shell.SetTabBarTitleColor(this, Color.FromArgb("#6F7180"));
 
         await LoadSavedCareersAsync();
+    }
+
+    protected override void OnDisappearing()
+    {
+        // Restore the normal selected-tab accent for the rest of the app.
+        Shell.SetTabBarForegroundColor(this, Color.FromArgb("#7C57F5"));
+        Shell.SetTabBarTitleColor(this, Color.FromArgb("#7C57F5"));
+        base.OnDisappearing();
     }
 
     private async Task LoadSavedCareersAsync()
@@ -191,35 +201,16 @@ public partial class MyCareerPage : ContentPage
             label.TextColor = color;
     }
 
-    private async Task NavigateToTabAsync(string route)
+    private async void OnExploreMenuClicked(object? sender, EventArgs e)
     {
         try
         {
-            await Shell.Current.GoToAsync($"//{route}");
+            await Shell.Current.GoToAsync("//Explore");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine(
-                $"[MyCareerPage] Failed to navigate to '{route}': {ex}");
-            await DisplayAlertAsync(
-                "Navigation Error",
-                "Unable to open that page. Please try again.",
-                "OK");
+            System.Diagnostics.Debug.WriteLine($"[MyCareerPage] Failed to open Explore: {ex}");
+            await DisplayAlertAsync("Navigation Error", "Unable to open Explore. Please try again.", "OK");
         }
     }
-
-    private async void OnExploreMenuClicked(object? sender, EventArgs e) =>
-        await NavigateToTabAsync("Explore");
-
-    private async void OnFilterMenuClicked(object? sender, EventArgs e) =>
-        await NavigateToTabAsync("Filter");
-
-    private async void OnPlanMenuClicked(object? sender, EventArgs e) =>
-        await NavigateToTabAsync(nameof(CareerRoadmapPage));
-
-    private async void OnDiscoverMenuClicked(object? sender, EventArgs e) =>
-        await NavigateToTabAsync(nameof(CareerDiscoveryPage));
-
-    private async void OnDecideMenuClicked(object? sender, EventArgs e) =>
-        await NavigateToTabAsync(nameof(ParentInsightsPage));
 }
