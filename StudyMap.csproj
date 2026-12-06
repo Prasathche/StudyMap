@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <!-- Android is the first production target in this Play Store preparation branch. -->
+    <!-- Android is the first production target for the Google Play release. -->
     <TargetFrameworks>net11.0-android</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <RootNamespace>StudyMap</RootNamespace>
@@ -10,8 +10,8 @@
     <Nullable>enable</Nullable>
     <ApplicationTitle>StudyMap</ApplicationTitle>
 
-    <!-- TODO: Replace with the publisher-confirmed permanent application ID before release. -->
-    <ApplicationId>com.companyname.studymap</ApplicationId>
+    <!-- Permanent Google Play application ID. Do not change after publication. -->
+    <ApplicationId>in.prasathchellappan.studymap</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
