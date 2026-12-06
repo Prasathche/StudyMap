@@ -52,7 +52,7 @@ public partial class CareerComparisonPage : ContentPage
 
         if (careers.Count == 0)
         {
-            await DisplayAlert("Compare Careers", "We couldn't load the selected careers.", "OK");
+            await DisplayAlertAsync("Compare Careers", "We couldn't load the selected careers.", "OK");
             return;
         }
 
