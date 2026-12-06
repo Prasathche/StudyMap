@@ -1,4 +1,3 @@
-using System.Text.Json;
 using StudyMap.Models;
 using StudyMap.Services;
 
@@ -9,6 +8,7 @@ public partial class MyCareerPage : ContentPage
     private readonly FavoritesService _favoritesService = new();
     private readonly RecentlyViewedService _recentlyViewedService = new();
     private readonly SavedRoadmapsService _savedRoadmapsService = new();
+    private readonly CareersService _careersService = new();
 
     private List<Career> _allCareers = [];
 
@@ -23,8 +23,9 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
-        // Keep the Shell bottom navigation visible while My Career is displayed.
-        Shell.SetTabBarIsVisible(this, true);
+        // My Career has its own bottom navigation bar. Hide the Shell tab bar
+        // so there is only one menu and none of its tabs appears selected.
+        Shell.SetTabBarIsVisible(this, false);
 
         await LoadSavedCareersAsync();
     }
@@ -33,17 +34,9 @@ public partial class MyCareerPage : ContentPage
     {
         try
         {
-            await using var stream =
-                await FileSystem.OpenAppPackageFileAsync("careers.json");
-
-            _allCareers =
-                await JsonSerializer.DeserializeAsync<List<Career>>(
-                    stream,
-                    new JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    })
-                ?? [];
+            // Use the shared catalogue so dynamically-added careers such as
+            // ACCA can also be resolved and displayed after saving a roadmap.
+            _allCareers = await _careersService.GetAllCareersAsync();
 
             var favoriteIds = _favoritesService.GetAll();
 
@@ -111,8 +104,6 @@ public partial class MyCareerPage : ContentPage
         if (e.Parameter is not Career career)
             return;
 
-        // CareerRoadmapPage is a top-level Shell tab, so navigate to its
-        // absolute tab route instead of registering it again as a detail route.
         await Shell.Current.GoToAsync(
             $"//{nameof(CareerRoadmapPage)}?careerId={Uri.EscapeDataString(career.Id)}");
     }
@@ -131,29 +122,19 @@ public partial class MyCareerPage : ContentPage
         SavedCareersSection.IsVisible = true;
         RoadmapsSection.IsVisible = false;
 
-        CareersTab.BackgroundColor =
-            Color.FromArgb("#5B3FD3");
+        CareersTab.BackgroundColor = Color.FromArgb("#5B3FD3");
+        RoadmapsTab.BackgroundColor = Colors.White;
 
-        RoadmapsTab.BackgroundColor =
-            Colors.White;
-
-        SetTabTextColor(
-            CareersTab,
-            Colors.White);
-
-        SetTabTextColor(
-            RoadmapsTab,
-            Color.FromArgb("#555555"));
+        SetTabTextColor(CareersTab, Colors.White);
+        SetTabTextColor(RoadmapsTab, Color.FromArgb("#555555"));
     }
 
     private async void OnRemoveSavedCareerClicked(
         object? sender,
         EventArgs e)
     {
-        if (sender is not Button button)
-            return;
-
-        if (button.CommandParameter is not Career career)
+        if (sender is not Button button ||
+            button.CommandParameter is not Career career)
             return;
 
         bool confirm = await DisplayAlertAsync(
@@ -166,7 +147,6 @@ public partial class MyCareerPage : ContentPage
             return;
 
         _favoritesService.Remove(career.Id);
-
         await LoadSavedCareersAsync();
     }
 
@@ -174,10 +154,8 @@ public partial class MyCareerPage : ContentPage
         object? sender,
         EventArgs e)
     {
-        if (sender is not Button button)
-            return;
-
-        if (button.CommandParameter is not Career career)
+        if (sender is not Button button ||
+            button.CommandParameter is not Career career)
             return;
 
         bool confirm = await DisplayAlertAsync(
@@ -200,47 +178,48 @@ public partial class MyCareerPage : ContentPage
         SavedCareersSection.IsVisible = false;
         RoadmapsSection.IsVisible = true;
 
-        RoadmapsTab.BackgroundColor =
-            Color.FromArgb("#5B3FD3");
+        RoadmapsTab.BackgroundColor = Color.FromArgb("#5B3FD3");
+        CareersTab.BackgroundColor = Colors.White;
 
-        CareersTab.BackgroundColor =
-            Colors.White;
-
-        SetTabTextColor(
-            RoadmapsTab,
-            Colors.White);
-
-        SetTabTextColor(
-            CareersTab,
-            Color.FromArgb("#555555"));
+        SetTabTextColor(RoadmapsTab, Colors.White);
+        SetTabTextColor(CareersTab, Color.FromArgb("#555555"));
     }
 
-    private static void SetTabTextColor(
-        Border border,
-        Color color)
+    private static void SetTabTextColor(Border border, Color color)
     {
         if (border.Content is Label label)
-        {
             label.TextColor = color;
-        }
     }
 
-    private async void OnExploreClicked(
-        object? sender,
-        EventArgs e)
+    private async Task NavigateToTabAsync(string route)
     {
         try
         {
-            await Shell.Current.GoToAsync("//Explore");
+            await Shell.Current.GoToAsync($"//{route}");
         }
         catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine(
-                $"[MyCareerPage] Failed to navigate to Career Explorer: {ex}");
+                $"[MyCareerPage] Failed to navigate to '{route}': {ex}");
             await DisplayAlertAsync(
                 "Navigation Error",
-                "Unable to open Career Explorer. Please try again.",
+                "Unable to open that page. Please try again.",
                 "OK");
         }
     }
+
+    private async void OnExploreMenuClicked(object? sender, EventArgs e) =>
+        await NavigateToTabAsync("Explore");
+
+    private async void OnFilterMenuClicked(object? sender, EventArgs e) =>
+        await NavigateToTabAsync("Filter");
+
+    private async void OnPlanMenuClicked(object? sender, EventArgs e) =>
+        await NavigateToTabAsync(nameof(CareerRoadmapPage));
+
+    private async void OnDiscoverMenuClicked(object? sender, EventArgs e) =>
+        await NavigateToTabAsync(nameof(CareerDiscoveryPage));
+
+    private async void OnDecideMenuClicked(object? sender, EventArgs e) =>
+        await NavigateToTabAsync(nameof(ParentInsightsPage));
 }
