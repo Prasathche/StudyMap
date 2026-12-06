@@ -12,19 +12,46 @@ public class ParentInsightsService
 {
     private readonly CareersService _careersService;
 
-    // Landing-page category chips mapped to the CareerCategories tags already stored per career.
+    // Parent Insights categories intentionally cover related catalogue tags.
+    // Several careers have more than one tag, so a category can match multiple tags.
     public static readonly (string Chip, string Tag)[] CategoryChips =
     [
         ("Technology", "Technology"),
         ("Healthcare", "Healthcare"),
         ("Engineering", "Engineering"),
-        ("Finance", "Business & Finance"),
-        ("Business", "Business & Finance"),
-        ("Law", "Law & Public Service"),
-        ("Design", "Design & Media"),
-        ("Government", "Law & Public Service"),
-        ("Science", "Science & Research"),
+        ("Finance", "Finance"),
+        ("Business", "Business"),
+        ("Law", "Law"),
+        ("Design", "Design"),
+        ("Government", "Government"),
+        ("Science", "Science"),
     ];
+
+    private static readonly Dictionary<string, string[]> CategoryTagGroups =
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Technology"] = ["Technology", "Cybersecurity"],
+            ["Healthcare"] = ["Healthcare", "Health"],
+            ["Engineering"] = ["Engineering", "Automotive", "Energy", "Maritime", "Aviation"],
+            ["Finance"] = ["Business & Finance", "Finance", "Business", "Commerce"],
+            ["Business"] = ["Business & Finance", "Finance", "Business", "Commerce", "Hospitality", "Travel"],
+            ["Law"] = ["Law & Public Service", "Law & Government", "Legal", "International Relations"],
+            ["Government"] = ["Government", "Law & Government", "Law & Public Service"],
+            ["Design"] = ["Design & Media", "Arts"],
+            ["Science"] = ["Science & Research", "Agriculture", "Environment", "Earth Science", "Mathematics", "Space"]
+        };
+
+    public static bool MatchesCategoryChip(Career career, string chip)
+    {
+        if (string.IsNullOrWhiteSpace(chip) || chip.Equals("All", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        if (!CategoryTagGroups.TryGetValue(chip, out var tags))
+            return true;
+
+        var careerTags = career.CareerCategories ?? [];
+        return careerTags.Any(tag => tags.Contains(tag, StringComparer.OrdinalIgnoreCase));
+    }
 
     public ParentInsightsService(CareersService? careersService = null)
     {
@@ -41,18 +68,7 @@ public class ParentInsightsService
     public async Task<List<Career>> GetCareersByCategoryChipAsync(string chip)
     {
         var all = await _careersService.GetAllCareersAsync();
-        if (string.IsNullOrWhiteSpace(chip) || chip == "All")
-        {
-            return all;
-        }
-
-        var tag = CategoryChips.FirstOrDefault(c => c.Chip == chip).Tag;
-        if (string.IsNullOrEmpty(tag))
-        {
-            return all;
-        }
-
-        return all.Where(c => c.CareerCategories.Contains(tag)).ToList();
+        return all.Where(career => MatchesCategoryChip(career, chip)).ToList();
     }
 
     public async Task<List<Career>> SearchCareersAsync(string query)
