@@ -36,7 +36,7 @@ public partial class CareerInsightsPage : ContentPage
         if (career is null)
         {
             LoadingOverlay.IsVisible = false;
-            await DisplayAlert("Parent Insights", "We couldn't find information for this career.", "OK");
+            await DisplayAlertAsync("Parent Insights", "We couldn't find information for this career.", "OK");
             return;
         }
 
