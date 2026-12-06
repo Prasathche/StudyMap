@@ -23,21 +23,11 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
-        // Reuse the app-wide Shell tab bar so My Career matches every other page.
-        // Neutralize the selected-tab tint while this pushed page is visible.
-        Shell.SetTabBarIsVisible(this, true);
-        Shell.SetTabBarForegroundColor(this, Color.FromArgb("#6F7180"));
-        Shell.SetTabBarTitleColor(this, Color.FromArgb("#6F7180"));
+        // My Career is a pushed page with its own back button.
+        // Hide the shared Shell tab bar while this page is visible.
+        Shell.SetTabBarIsVisible(this, false);
 
         await LoadSavedCareersAsync();
-    }
-
-    protected override void OnDisappearing()
-    {
-        // Restore the normal selected-tab accent for the rest of the app.
-        Shell.SetTabBarForegroundColor(this, Color.FromArgb("#7C57F5"));
-        Shell.SetTabBarTitleColor(this, Color.FromArgb("#7C57F5"));
-        base.OnDisappearing();
     }
 
     private async Task LoadSavedCareersAsync()
@@ -203,17 +193,6 @@ public partial class MyCareerPage : ContentPage
 
     private async void OnExploreMenuClicked(object? sender, EventArgs e)
     {
-        try
-        {
-            // My Career is pushed on top of the Explore page. Navigate back
-            // through that stack instead of selecting the already-active
-            // Explore Shell tab (which does not raise a tab-change event).
-            await Shell.Current.GoToAsync("..");
-        }
-        catch (Exception ex)
-        {
-            System.Diagnostics.Debug.WriteLine($"[MyCareerPage] Failed to return to Explore: {ex}");
-            await DisplayAlertAsync("Navigation Error", "Unable to return to Explore. Please try again.", "OK");
-        }
+        await Shell.Current.GoToAsync("..");
     }
 }
