@@ -7,6 +7,7 @@ namespace StudyMap;
 public partial class MyCareerPage : ContentPage
 {
     private readonly FavoritesService _favoritesService = new();
+    private readonly RecentlyViewedService _recentlyViewedService = new();
     private readonly SavedRoadmapsService _savedRoadmapsService = new();
 
     private List<Career> _allCareers = [];
@@ -67,6 +68,31 @@ public partial class MyCareerPage : ContentPage
             System.Diagnostics.Debug.WriteLine(
                 $"[MyCareerPage] Failed to load saved careers: {ex}");
         }
+    }
+
+    private async void OnClearMyDataClicked(
+        object? sender,
+        EventArgs e)
+    {
+        bool confirm = await DisplayAlertAsync(
+            "Clear My Data",
+            "This will permanently remove all favourite careers, recently viewed careers and saved roadmaps from this device. This action cannot be undone. Continue?",
+            "Clear Data",
+            "Cancel");
+
+        if (!confirm)
+            return;
+
+        _favoritesService.Clear();
+        _recentlyViewedService.Clear();
+        _savedRoadmapsService.Clear();
+
+        await LoadSavedCareersAsync();
+
+        await DisplayAlertAsync(
+            "Data Cleared",
+            "Your favourites, recently viewed careers and saved roadmaps have been cleared from this device.",
+            "OK");
     }
 
     private async void OnSavedCareerTapped(
