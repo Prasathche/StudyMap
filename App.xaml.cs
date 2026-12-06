@@ -6,8 +6,11 @@ public partial class App : Application
     {
         InitializeComponent();
 
-        // Start directly with the normal Shell after the native Android
-        // splash screen. Career Explorer is the app's home page.
-        MainPage = new AppShell();
+    }
+
+    // Create the root window using the current .NET MAUI application lifecycle.
+    protected override Window CreateWindow(IActivationState? activationState)
+    {
+        return new Window(new AppShell());
     }
 }
