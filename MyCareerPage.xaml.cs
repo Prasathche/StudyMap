@@ -88,11 +88,6 @@ public partial class MyCareerPage : ContentPage
         _savedRoadmapsService.Clear();
 
         await LoadSavedCareersAsync();
-
-        await DisplayAlertAsync(
-            "Data Cleared",
-            "Your favourites, recently viewed careers and saved roadmaps have been cleared from this device.",
-            "OK");
     }
 
     private async void OnSavedCareerTapped(
