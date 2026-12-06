@@ -23,23 +23,10 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
-        // My Career is pushed on top of whichever Shell tab opened it.
-        // Shell always retains that tab as its internal selection, so hide
-        // the tab bar while My Career is visible rather than showing a
-        // misleading selected tab from the previous page.
-        if (Shell.Current is not null)
-            Shell.SetTabBarIsVisible(this, false);
+        // Keep the Shell bottom navigation visible while My Career is displayed.
+        Shell.SetTabBarIsVisible(this, true);
 
         await LoadSavedCareersAsync();
-    }
-
-    protected override void OnDisappearing()
-    {
-        base.OnDisappearing();
-
-        // Restore the bottom navigation when returning to a normal Shell page.
-        if (Shell.Current is not null)
-            Shell.SetTabBarIsVisible(this, true);
     }
 
     private async Task LoadSavedCareersAsync()
