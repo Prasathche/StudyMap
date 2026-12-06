@@ -25,6 +25,11 @@
 
   <PropertyGroup Condition="'$(Configuration)' == 'Release'">
     <AndroidPackageFormat>aab</AndroidPackageFormat>
+    <AndroidKeyStore>true</AndroidKeyStore>
+    <AndroidSigningKeyStore>$(USERPROFILE)\PCTechLabKeys\pctechlab-studymap-upload.keystore</AndroidSigningKeyStore>
+    <AndroidSigningKeyAlias>studymap-upload</AndroidSigningKeyAlias>
+    <AndroidSigningKeyPass>$(ANDROID_SIGNING_KEY_PASS)</AndroidSigningKeyPass>
+    <AndroidSigningStorePass>$(ANDROID_SIGNING_STORE_PASS)</AndroidSigningStorePass>
   </PropertyGroup>
 
   <ItemGroup>
