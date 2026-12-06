@@ -205,12 +205,15 @@ public partial class MyCareerPage : ContentPage
     {
         try
         {
-            await Shell.Current.GoToAsync("//Explore");
+            // My Career is pushed on top of the Explore page. Navigate back
+            // through that stack instead of selecting the already-active
+            // Explore Shell tab (which does not raise a tab-change event).
+            await Shell.Current.GoToAsync("..");
         }
         catch (Exception ex)
         {
-            System.Diagnostics.Debug.WriteLine($"[MyCareerPage] Failed to open Explore: {ex}");
-            await DisplayAlertAsync("Navigation Error", "Unable to open Explore. Please try again.", "OK");
+            System.Diagnostics.Debug.WriteLine($"[MyCareerPage] Failed to return to Explore: {ex}");
+            await DisplayAlertAsync("Navigation Error", "Unable to return to Explore. Please try again.", "OK");
         }
     }
 }
