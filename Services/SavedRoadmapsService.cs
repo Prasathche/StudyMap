@@ -36,6 +36,12 @@ public class SavedRoadmapsService
         SaveToPreferences();
     }
 
+    public void Clear()
+    {
+        _savedRoadmapIds.Clear();
+        SaveToPreferences();
+    }
+
     public IReadOnlySet<string> GetAll() => _savedRoadmapIds;
 
     private void LoadFromPreferences()
