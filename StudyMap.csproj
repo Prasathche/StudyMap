@@ -11,7 +11,7 @@
     <ApplicationTitle>StudyMap</ApplicationTitle>
 
     <!-- Permanent Google Play application ID. Do not change after publication. -->
-    <ApplicationId>in.prasathchellappan.studymap</ApplicationId>
+    <ApplicationId>in.pctechlab.studymap</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
     <ApplicationVersion>1</ApplicationVersion>
 
