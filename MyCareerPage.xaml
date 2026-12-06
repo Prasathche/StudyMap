@@ -8,7 +8,7 @@
     BackgroundColor="#F7F7FB"
     NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
         <Grid Grid.Row="0" Padding="20,18,20,10" ColumnDefinitions="Auto,*">
             <ImageButton
                 Grid.Column="0"
@@ -151,15 +151,5 @@
             </Grid>
         </Grid>
 
-        <!-- My Career navigation: intentionally neutral; no tab is selected. -->
-        <Border Grid.Row="5" BackgroundColor="White" Stroke="#E7E7ED" StrokeThickness="0" Padding="2,5">
-            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="0">
-                <Button Grid.Column="0" Text="⌕&#10;Explore" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnExploreMenuClicked" />
-                <Button Grid.Column="1" Text="☷&#10;Filter" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnFilterMenuClicked" />
-                <Button Grid.Column="2" Text="▤&#10;Plan" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnPlanMenuClicked" />
-                <Button Grid.Column="3" Text="✧&#10;Discover" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnDiscoverMenuClicked" />
-                <Button Grid.Column="4" Text="◎&#10;Decide" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnDecideMenuClicked" />
-            </Grid>
-        </Border>
     </Grid>
 </ContentPage>
