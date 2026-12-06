@@ -74,7 +74,7 @@ public partial class MyCareerPage : ContentPage
         object? sender,
         EventArgs e)
     {
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Clear My Data",
             "This will permanently remove all saved careers, recently viewed careers and saved roadmaps from this device. Your career catalogue and app settings will not be affected. Continue?",
             "Clear Data",
@@ -89,7 +89,7 @@ public partial class MyCareerPage : ContentPage
 
         await LoadSavedCareersAsync();
 
-        await DisplayAlert(
+        await DisplayAlertAsync(
             "Data Cleared",
             "Your favourites, recent careers and saved roadmaps have been cleared from this device.",
             "OK");
@@ -156,7 +156,7 @@ public partial class MyCareerPage : ContentPage
         if (button.CommandParameter is not Career career)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Remove Career",
             $"Remove \"{career.Name}\" from your saved careers?",
             "Remove",
@@ -180,7 +180,7 @@ public partial class MyCareerPage : ContentPage
         if (button.CommandParameter is not Career career)
             return;
 
-        bool confirm = await DisplayAlert(
+        bool confirm = await DisplayAlertAsync(
             "Remove Roadmap",
             $"Remove the roadmap for \"{career.Name}\" from your saved roadmaps?",
             "Remove",
