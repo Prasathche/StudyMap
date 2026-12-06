@@ -21,19 +21,21 @@
                           ColumnSpacing="10"
                           RowSpacing="0">
                           
-                        <Frame Grid.Column="0"
-                               BackgroundColor="{Binding SelectedStage.AccentColor}"
-                               WidthRequest="48"
-                               HeightRequest="48"
-                               CornerRadius="24"
-                               HasShadow="False"
-                               Padding="6"
-                               VerticalOptions="Start">
+                        <Border Grid.Column="0"
+                                BackgroundColor="{Binding SelectedStage.AccentColor}"
+                                WidthRequest="48"
+                                HeightRequest="48"
+                                StrokeThickness="0"
+                                Padding="6"
+                                VerticalOptions="Start">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="24" />
+                            </Border.StrokeShape>
                             <Label Text="{Binding SelectedStage.Icon}"
                                    HorizontalOptions="Center"
                                    VerticalOptions="Center"
                                    FontSize="22" />
-                        </Frame>
+                        </Border>
                         <VerticalStackLayout Grid.Column="1"
                                              Spacing="4"
                                              VerticalOptions="Start">
