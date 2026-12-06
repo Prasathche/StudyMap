@@ -49,13 +49,32 @@ public partial class CareerExplorerPage : ContentPage
         }
     }
 
-    private void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+    private CancellationTokenSource? _searchDebounceCts;
+
+    private async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
     {
         // TextChanged is the authoritative search event. This also fires when
         // the Entry clear button removes the text, so the full list returns.
         _searchText = e.NewTextValue?.Trim() ?? string.Empty;
         ClearSearchButton.IsVisible = !string.IsNullOrWhiteSpace(_searchText);
-        ApplyFilters();
+
+        _searchDebounceCts?.Cancel();
+        _searchDebounceCts?.Dispose();
+
+        var cts = new CancellationTokenSource();
+        _searchDebounceCts = cts;
+
+        try
+        {
+            await Task.Delay(250, cts.Token);
+
+            if (!cts.IsCancellationRequested)
+                ApplyFilters();
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer keystroke arrived; ignore this pending search.
+        }
     }
 
     private void OnSearchCompleted(object? sender, EventArgs e)
