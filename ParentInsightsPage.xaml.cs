@@ -16,6 +16,7 @@ public partial class ParentInsightsPage : ContentPage
     private string _searchText = string.Empty;
     private bool _compareMode;
     private bool _isLoaded;
+    private CancellationTokenSource? _searchDebounceCts;
     private int _visibleCount;
     private Button? _loadMoreButton;
 
@@ -100,21 +101,41 @@ public partial class ParentInsightsPage : ContentPage
     private async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
     {
         _searchText = e.NewTextValue ?? string.Empty;
-        await ApplyFiltersAsync();
+
+        _searchDebounceCts?.Cancel();
+        _searchDebounceCts?.Dispose();
+
+        var cts = new CancellationTokenSource();
+        _searchDebounceCts = cts;
+
+        try
+        {
+            await Task.Delay(250, cts.Token);
+
+            if (!cts.IsCancellationRequested)
+                await ApplyFiltersAsync();
+        }
+        catch (OperationCanceledException)
+        {
+            // A newer keystroke arrived; wait for the latest query.
+        }
     }
 
     private async Task ApplyFiltersAsync()
     {
-        var byCategory = await _service.GetCareersByCategoryChipAsync(_selectedChip);
-
+        // Filter the already-loaded catalogue in memory. Avoid repeating service
+        // calls and rebuilding the UI for every character typed.
         var query = _searchText.Trim();
+        var byCategory = _allCareers.Where(c =>
+            ParentInsightsService.MatchesCategoryChip(c, _selectedChip));
+
         var filtered = string.IsNullOrWhiteSpace(query)
-            ? byCategory
+            ? byCategory.ToList()
             : byCategory.Where(c =>
-                c.SearchAliases.Any(a => a.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
+                (c.SearchAliases ?? []).Any(a => a.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
                 c.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
                 c.Category.Contains(query, StringComparison.OrdinalIgnoreCase) ||
-                c.CareerCategories.Any(t => t.Contains(query, StringComparison.OrdinalIgnoreCase)))
+                (c.CareerCategories ?? []).Any(t => t.Contains(query, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
 
         var showPopularOnly = _selectedChip == "All" && string.IsNullOrWhiteSpace(query);
@@ -213,7 +234,10 @@ public partial class ParentInsightsPage : ContentPage
         };
 
         var nameLabel = new Label { Text = career.Name, FontFamily = "OpenSansSemibold", FontSize = 16, TextColor = Color.FromArgb("#17203B") };
-        var categoryLabel = new Label { Text = career.Category, FontSize = 12, TextColor = Color.FromArgb("#7D849A") };
+        var categoryText = career.CareerCategories is { Count: > 0 }
+            ? string.Join(" • ", career.CareerCategories.Take(2))
+            : career.Category;
+        var categoryLabel = new Label { Text = categoryText, FontSize = 12, TextColor = Color.FromArgb("#7D849A") };
 
         var titleStack = new VerticalStackLayout
         {
