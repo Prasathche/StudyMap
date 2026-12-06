@@ -76,7 +76,7 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="4" Padding="20,5,20,12">
+        <Grid Grid.Row="4" Padding="20,5,20,88">
             <Grid x:Name="SavedCareersSection" RowDefinitions="Auto,*">
                 <Label Grid.Row="0" Text="Saved Careers" FontSize="18" FontAttributes="Bold" TextColor="#222222" Margin="0,0,0,12" />
 
@@ -150,6 +150,24 @@
                 </Border>
             </Grid>
         </Grid>
+
+        <!-- Fixed floating back action; remains visible while the saved lists scroll. -->
+        <Button
+            Grid.Row="0"
+            Grid.RowSpan="5"
+            Text="←  Back"
+            FontSize="15"
+            FontAttributes="Bold"
+            BackgroundColor="#5B3FD3"
+            TextColor="White"
+            CornerRadius="28"
+            WidthRequest="132"
+            HeightRequest="52"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            Margin="0,0,0,20"
+            ZIndex="10"
+            Clicked="OnBackClicked" />
 
     </Grid>
 </ContentPage>
