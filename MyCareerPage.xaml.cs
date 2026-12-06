@@ -23,18 +23,23 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
-        // My Career is a pushed page, not a bottom navigation destination.
-        // Keep every bottom tab visually unselected while this page is open.
-        var shell = Shell.Current;
-        if (shell is not null)
-        {
-            var unselectedColor = Color.FromArgb("#6F7180");
-            Shell.SetTabBarForegroundColor(shell, unselectedColor);
-            Shell.SetTabBarTitleColor(shell, unselectedColor);
-            Shell.SetTabBarUnselectedColor(shell, unselectedColor);
-        }
+        // My Career is pushed on top of whichever Shell tab opened it.
+        // Shell always retains that tab as its internal selection, so hide
+        // the tab bar while My Career is visible rather than showing a
+        // misleading selected tab from the previous page.
+        if (Shell.Current is not null)
+            Shell.SetTabBarIsVisible(this, false);
 
         await LoadSavedCareersAsync();
+    }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        // Restore the bottom navigation when returning to a normal Shell page.
+        if (Shell.Current is not null)
+            Shell.SetTabBarIsVisible(this, true);
     }
 
     private async Task LoadSavedCareersAsync()
@@ -239,8 +244,6 @@ public partial class MyCareerPage : ContentPage
     {
         try
         {
-            // Navigate to the absolute Shell route so the pushed My Career
-            // page is removed and the actual Career Explorer tab is displayed.
             await Shell.Current.GoToAsync("//Explore");
         }
         catch (Exception ex)
