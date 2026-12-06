@@ -19,7 +19,7 @@ The product owner intends StudyMap to be available to all age groups, including 
 
 ## Data handled on the device
 
-The reviewed questionnaire service keeps answers in process memory while the assessment is in progress; it does not write them to persistent preferences. Three local preference services persist favourite career IDs, up to ten recently viewed career IDs, and saved-roadmap career IDs. The Android source manifest sets allowBackup=false and fullBackupContent=false. Verify these details against the built Release app and provide a simple in-app clear-data control before release.
+The reviewed questionnaire service keeps answers in process memory while the assessment is in progress; it does not write them to persistent preferences. Three local preference services persist favourite career IDs, up to ten recently viewed career IDs, and saved-roadmap career IDs. The Android source manifest sets allowBackup=false and fullBackupContent=false. Verify these details against the built Release app and provide and test an in-app clear-data control before release.
 
 ## Data sent off the device
 
@@ -31,7 +31,7 @@ Repository source review found MAUI Controls and Debug logging as direct package
 
 ## Retention and deletion
 
-Local preference keys currently persist until changed or app data is cleared: favorite_career_ids, recently_viewed_career_ids (maximum ten IDs), and saved_roadmap_career_ids. Questionnaire answers are process-memory only. Android source manifest disables backup; verify the merged Release manifest. Add and test a clear-local-data action before publication.
+Local preference keys currently persist until changed or app data is cleared: favorite_career_ids, recently_viewed_career_ids (maximum ten IDs), and saved_roadmap_career_ids. Questionnaire answers are process-memory only. Android source manifest disables backup; verify the merged Release manifest. The My Career page now includes a confirmed Clear My Data action that clears favourites, recent-career IDs and saved-roadmap IDs from local preferences. Test this action on the final Release build before publication.
 
 ## Security
 
