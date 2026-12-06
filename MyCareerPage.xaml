@@ -109,7 +109,7 @@
                         <Label Text="♥" FontSize="42" TextColor="#5B3FD3" HorizontalTextAlignment="Center" />
                         <Label Text="Your favourite careers will appear here" FontSize="14" TextColor="#777777" HorizontalTextAlignment="Center" />
                         <Label Text="Tap the heart on a career to add it to your favourites." FontSize="12" TextColor="#999999" HorizontalTextAlignment="Center" />
-                        <Button Text="Explore Careers" BackgroundColor="#5B3FD3" TextColor="White" CornerRadius="20" HeightRequest="44" Margin="0,8,0,0" Clicked="OnExploreClicked" />
+                        <Button Text="Explore Careers" BackgroundColor="#5B3FD3" TextColor="White" CornerRadius="20" HeightRequest="44" Margin="0,8,0,0" Clicked="OnExploreMenuClicked" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
