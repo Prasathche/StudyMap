@@ -8,7 +8,7 @@
     BackgroundColor="#F7F7FB"
     NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,*">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
         <Grid Grid.Row="0" Padding="20,18,20,10" ColumnDefinitions="Auto,*">
             <ImageButton
                 Grid.Column="0"
@@ -56,7 +56,18 @@
             </Border>
         </Grid>
 
-        <Grid Grid.Row="3" Padding="20,5,20,20">
+        <Grid Grid.Row="3" Padding="20,5,20,8" ColumnDefinitions="*,Auto">
+            <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                <Label Text="Clear My Data" FontSize="14" FontAttributes="Bold" TextColor="#C62828" />
+                <Label Text="Remove favourites, recent careers and saved roadmaps" FontSize="11" TextColor="#777777" />
+            </VerticalStackLayout>
+            <Button Grid.Column="1" Text="Clear" Clicked="OnClearMyDataClicked"
+                    BackgroundColor="#FDECEC" TextColor="#B71C1C" BorderColor="#F3C4C4"
+                    BorderWidth="1" CornerRadius="12" Padding="18,8"
+                    FontAttributes="Bold" VerticalOptions="Center" />
+        </Grid>
+
+        <Grid Grid.Row="4" Padding="20,5,20,20">
             <Grid x:Name="SavedCareersSection" RowDefinitions="Auto,*">
                 <Label Grid.Row="0" Text="Saved Careers" FontSize="18" FontAttributes="Bold" TextColor="#222222" Margin="0,0,0,12" />
 
