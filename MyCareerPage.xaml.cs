@@ -23,6 +23,17 @@ public partial class MyCareerPage : ContentPage
     {
         base.OnAppearing();
 
+        // My Career is a pushed page, not a bottom navigation destination.
+        // Keep every bottom tab visually unselected while this page is open.
+        var shell = Shell.Current;
+        if (shell is not null)
+        {
+            var unselectedColor = Color.FromArgb("#6F7180");
+            Shell.SetTabBarForegroundColor(shell, unselectedColor);
+            Shell.SetTabBarTitleColor(shell, unselectedColor);
+            Shell.SetTabBarUnselectedColor(shell, unselectedColor);
+        }
+
         await LoadSavedCareersAsync();
     }
 
@@ -222,29 +233,24 @@ public partial class MyCareerPage : ContentPage
         }
     }
 
-    private void OnExploreClicked(
+    private async void OnExploreClicked(
         object? sender,
         EventArgs e)
     {
-        // My Career is pushed on top of the currently selected Shell tab.
-        // Switch the TabBar's selected section directly so the Explore
-        // landing page is shown instead of retaining the pushed My Career page.
-        var tabBar = Shell.Current.Items
-            .OfType<TabBar>()
-            .FirstOrDefault();
-
-        var exploreSection = tabBar?.Items
-            .FirstOrDefault(section =>
-                string.Equals(section.Route, "Explore", StringComparison.Ordinal));
-
-        if (tabBar is null || exploreSection is null)
+        try
+        {
+            // Navigate to the absolute Shell route so the pushed My Career
+            // page is removed and the actual Career Explorer tab is displayed.
+            await Shell.Current.GoToAsync("//Explore");
+        }
+        catch (Exception ex)
         {
             System.Diagnostics.Debug.WriteLine(
-                "[MyCareerPage] Explore tab could not be found in the Shell TabBar.");
-            return;
+                $"[MyCareerPage] Failed to navigate to Career Explorer: {ex}");
+            await DisplayAlertAsync(
+                "Navigation Error",
+                "Unable to open Career Explorer. Please try again.",
+                "OK");
         }
-
-        Shell.Current.CurrentItem = tabBar;
-        tabBar.CurrentItem = exploreSection;
     }
 }
