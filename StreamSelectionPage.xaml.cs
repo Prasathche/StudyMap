@@ -34,29 +34,29 @@ public partial class StreamSelectionPage : ContentPage
         {
             await Task.Delay(i * 80);
             await Task.WhenAll(
-                card.FadeTo(1, 350, Easing.CubicOut),
-                card.TranslateTo(0, 0, 350, Easing.CubicOut)
+                card.FadeToAsync(1, 350, Easing.CubicOut),
+                card.TranslateToAsync(0, 0, 350, Easing.CubicOut)
             );
         });
 
         await Task.WhenAll(tasks);
     }
 
-    private async void OnScienceClicked(object sender, EventArgs e)
+    private async void OnScienceClicked(object? sender, EventArgs e)
     {
         await AnimateTap(scienceCard);
         await Shell.Current.GoToAsync(
             $"{nameof(StreamCareerListPage)}?streamName=Science");
     }
 
-    private async void OnCommerceClicked(object sender, EventArgs e)
+    private async void OnCommerceClicked(object? sender, EventArgs e)
     {
         await AnimateTap(commerceCard);
         await Shell.Current.GoToAsync(
             $"{nameof(StreamCareerListPage)}?streamName=Commerce");
     }
 
-    private async void OnArtsClicked(object sender, EventArgs e)
+    private async void OnArtsClicked(object? sender, EventArgs e)
     {
         await AnimateTap(artsCard);
         await Shell.Current.GoToAsync(
@@ -71,8 +71,8 @@ public partial class StreamSelectionPage : ContentPage
 
     private static async Task AnimateTap(Border card)
     {
-        await card.ScaleTo(0.97, 80, Easing.CubicIn);
-        await card.ScaleTo(1.0, 120, Easing.CubicOut);
+        await card.ScaleToAsync(0.97, 80, Easing.CubicIn);
+        await card.ScaleToAsync(1.0, 120, Easing.CubicOut);
     }
     private async void OnHomeTapped(object? sender, TappedEventArgs e)
     {
