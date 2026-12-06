@@ -8,7 +8,7 @@
     BackgroundColor="#F7F7FB"
     NavigationPage.HasNavigationBar="False">
 
-    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*">
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
         <Grid Grid.Row="0" Padding="20,18,20,10" ColumnDefinitions="Auto,*">
             <ImageButton
                 Grid.Column="0"
@@ -76,7 +76,7 @@
             </Grid>
         </Border>
 
-        <Grid Grid.Row="4" Padding="20,5,20,20">
+        <Grid Grid.Row="4" Padding="20,5,20,12">
             <Grid x:Name="SavedCareersSection" RowDefinitions="Auto,*">
                 <Label Grid.Row="0" Text="Saved Careers" FontSize="18" FontAttributes="Bold" TextColor="#222222" Margin="0,0,0,12" />
 
@@ -87,21 +87,16 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnSavedCareerTapped" CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
-
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                     <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" BackgroundColor="#F1EDFF" StrokeThickness="0">
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="14" />
-                                        </Border.StrokeShape>
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
                                         <Label Text="{Binding Icon}" FontSize="25" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
                                     </Border>
-
                                     <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
                                         <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="#222222" LineBreakMode="TailTruncation" />
                                         <Label Text="{Binding Category}" FontSize="12" TextColor="#5B3FD3" />
                                         <Label Text="{Binding Description}" FontSize="12" TextColor="#777777" MaxLines="2" LineBreakMode="TailTruncation" />
                                     </VerticalStackLayout>
-
                                     <Button Grid.Column="2" Text="🗑" FontSize="18" BackgroundColor="Transparent" TextColor="#C62828" WidthRequest="44" HeightRequest="44" Padding="0" Clicked="OnRemoveSavedCareerClicked" CommandParameter="{Binding .}" VerticalOptions="Center" />
                                 </Grid>
                             </Border>
@@ -129,21 +124,16 @@
                                 <Border.GestureRecognizers>
                                     <TapGestureRecognizer Tapped="OnSavedRoadmapTapped" CommandParameter="{Binding .}" />
                                 </Border.GestureRecognizers>
-
                                 <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
                                     <Border Grid.Column="0" WidthRequest="48" HeightRequest="48" BackgroundColor="#F1EDFF" StrokeThickness="0">
-                                        <Border.StrokeShape>
-                                            <RoundRectangle CornerRadius="14" />
-                                        </Border.StrokeShape>
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
                                         <Label Text="🗺" FontSize="24" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
                                     </Border>
-
                                     <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
                                         <Label Text="{Binding Name}" FontSize="16" FontAttributes="Bold" TextColor="#222222" LineBreakMode="TailTruncation" />
                                         <Label Text="{Binding Category}" FontSize="12" TextColor="#5B3FD3" />
                                         <Label Text="Saved career roadmap" FontSize="12" TextColor="#777777" />
                                     </VerticalStackLayout>
-
                                     <Button Grid.Column="2" Text="🗑" FontSize="18" BackgroundColor="Transparent" TextColor="#C62828" WidthRequest="44" HeightRequest="44" Padding="0" Clicked="OnRemoveSavedRoadmapClicked" CommandParameter="{Binding .}" VerticalOptions="Center" />
                                 </Grid>
                             </Border>
@@ -160,5 +150,16 @@
                 </Border>
             </Grid>
         </Grid>
+
+        <!-- My Career navigation: intentionally neutral; no tab is selected. -->
+        <Border Grid.Row="5" BackgroundColor="White" Stroke="#E7E7ED" StrokeThickness="0" Padding="2,5">
+            <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="0">
+                <Button Grid.Column="0" Text="⌕&#10;Explore" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnExploreMenuClicked" />
+                <Button Grid.Column="1" Text="☷&#10;Filter" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnFilterMenuClicked" />
+                <Button Grid.Column="2" Text="▤&#10;Plan" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnPlanMenuClicked" />
+                <Button Grid.Column="3" Text="✧&#10;Discover" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnDiscoverMenuClicked" />
+                <Button Grid.Column="4" Text="◎&#10;Decide" FontSize="11" LineBreakMode="WordWrap" BackgroundColor="Transparent" TextColor="#6F7180" Padding="2,4" CornerRadius="0" Clicked="OnDecideMenuClicked" />
+            </Grid>
+        </Border>
     </Grid>
 </ContentPage>
