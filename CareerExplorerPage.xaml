@@ -32,72 +32,92 @@
         </Style>
     </ContentPage.Resources>
 
-    <!-- Keep search controls fixed so refreshing the results cannot interrupt input focus. -->
+    <!-- Fixed search controls stay independent from results refreshes. -->
     <Grid RowDefinitions="Auto,*">
         <VerticalStackLayout Grid.Row="0" Padding="20,30,20,10" Spacing="20">
-                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
-                            <VerticalStackLayout Grid.Column="0" Spacing="5">
-                                <Label Text="Explore Careers" FontFamily="OpenSansSemibold" FontSize="28" TextColor="{StaticResource Ink}" />
-                                <Label Text="Discover careers that match your interests and strengths." FontSize="14" TextColor="{StaticResource Muted}" />
-                            </VerticalStackLayout>
-
-    <CollectionView Grid.Row="1" x:Name="CareerCollectionView"
-                    ItemsSource="{Binding FilteredCareers}"
-                    SelectionMode="None"
-                    ItemsLayout="VerticalList"
-                    ItemSizingStrategy="MeasureAllItems"
-                    VerticalScrollBarVisibility="Always">
-
-        <CollectionView.ItemTemplate>
-            <DataTemplate x:DataType="models:Career">
-                <Border Margin="20,0,20,10" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
-                    <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCareerTapped" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
-                    <VerticalStackLayout Spacing="6">
-                        <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource Ink}" />
-                        <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
-                        <Label Text="{Binding Description}" FontSize="13" TextColor="{StaticResource Muted}" MaxLines="3" />
-                    </VerticalStackLayout>
-                </Border>
-            </DataTemplate>
-        </CollectionView.ItemTemplate>
-
-        <CollectionView.Footer>
-            <VerticalStackLayout Padding="20,0,20,40" Spacing="20">
-                <Button x:Name="LoadMoreButton"
-                        Text="Load more careers"
-                        IsVisible="False"
-                        BackgroundColor="#17203B"
-                        TextColor="White"
-                        CornerRadius="14"
-                        Padding="22,10"
-                        FontFamily="OpenSansSemibold"
-                        FontSize="13"
-                        HorizontalOptions="Center"
-                        Margin="0,8,0,0"
-                        Clicked="OnLoadMoreClicked" />
-
-                <VerticalStackLayout Spacing="10">
-                    <Label Text="Popular Careers" Style="{StaticResource SectionTitle}" />
-                    <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
-                        <HorizontalStackLayout BindableLayout.ItemsSource="{Binding PopularCareers}" Spacing="12">
-                            <BindableLayout.ItemTemplate>
-                                <DataTemplate x:DataType="models:Career">
-                                    <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
-                                        <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                        <VerticalStackLayout Spacing="8">
-                                            <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
-                                            <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
-                                            <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
-                                        </VerticalStackLayout>
-                                    </Border>
-                                </DataTemplate>
-                            </BindableLayout.ItemTemplate>
-                        </HorizontalStackLayout>
-                    </ScrollView>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Grid.Column="0" Spacing="5">
+                    <Label Text="Explore Careers" FontFamily="OpenSansSemibold" FontSize="28" TextColor="{StaticResource Ink}" />
+                    <Label Text="Discover careers that match your interests and strengths." FontSize="14" TextColor="{StaticResource Muted}" />
                 </VerticalStackLayout>
+                <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" WidthRequest="42" HeightRequest="42" StrokeThickness="0" VerticalOptions="Center">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="21" /></Border.StrokeShape>
+                    <Label Text="⌂" FontSize="24" FontAttributes="Bold" TextColor="#7C57F5" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeTapped" /></Border.GestureRecognizers>
+                </Border>
+            </Grid>
+
+            <Border BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1" Padding="10,4,6,4">
+                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                    <Entry x:Name="SearchEntry" Grid.Column="0" Placeholder="Search careers" FontSize="15"
+                           TextColor="{StaticResource Ink}" PlaceholderColor="{StaticResource Muted}"
+                           TextChanged="OnSearchTextChanged" Completed="OnSearchCompleted" />
+                    <Button x:Name="ClearSearchButton" Grid.Column="1" Text="✕" FontSize="16" FontAttributes="Bold"
+                            TextColor="{StaticResource Muted}" BackgroundColor="Transparent" Padding="8"
+                            WidthRequest="40" HeightRequest="40" IsVisible="False" Clicked="OnClearSearchClicked" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Category" Style="{StaticResource SectionTitle}" />
+                <HorizontalStackLayout Spacing="8">
+                    <Button x:Name="AllCategoryButton" Text="All" Style="{StaticResource ChipBtn}" Clicked="OnCategoryClicked" />
+                    <Button x:Name="ScienceCategoryButton" Text="Science" Style="{StaticResource ChipBtn}" Clicked="OnCategoryClicked" />
+                    <Button x:Name="CommerceCategoryButton" Text="Commerce" Style="{StaticResource ChipBtn}" Clicked="OnCategoryClicked" />
+                    <Button x:Name="ArtsCategoryButton" Text="Arts" Style="{StaticResource ChipBtn}" Clicked="OnCategoryClicked" />
+                </HorizontalStackLayout>
             </VerticalStackLayout>
-        </CollectionView.Footer>
-    </CollectionView>
+
+            <Label Text="Careers" Style="{StaticResource SectionTitle}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" x:Name="CareerCollectionView"
+                        ItemsSource="{Binding FilteredCareers}"
+                        SelectionMode="None"
+                        ItemsLayout="VerticalList"
+                        ItemSizingStrategy="MeasureAllItems"
+                        VerticalScrollBarVisibility="Always">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Career">
+                    <Border Margin="20,0,20,10" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                        <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCareerTapped" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource Ink}" />
+                            <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
+                            <Label Text="{Binding Description}" FontSize="13" TextColor="{StaticResource Muted}" MaxLines="3" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+            <CollectionView.Footer>
+                <VerticalStackLayout Padding="20,0,20,40" Spacing="20">
+                    <Button x:Name="LoadMoreButton" Text="Load more careers" IsVisible="False"
+                            BackgroundColor="#17203B" TextColor="White" CornerRadius="14" Padding="22,10"
+                            FontFamily="OpenSansSemibold" FontSize="13" HorizontalOptions="Center"
+                            Margin="0,8,0,0" Clicked="OnLoadMoreClicked" />
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Popular Careers" Style="{StaticResource SectionTitle}" />
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding PopularCareers}" Spacing="12">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Career">
+                                        <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
+                                            <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                            <VerticalStackLayout Spacing="8">
+                                                <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
+                                                <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
+                                                <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
+                                            </VerticalStackLayout>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </CollectionView.Footer>
+        </CollectionView>
     </Grid>
 </ContentPage>
