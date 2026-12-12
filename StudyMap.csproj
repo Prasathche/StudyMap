@@ -13,7 +13,7 @@
     <!-- Permanent Google Play application ID. Do not change after publication. -->
     <ApplicationId>in.pctechlab.studymap</ApplicationId>
     <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
-    <ApplicationVersion>2</ApplicationVersion>
+    <ApplicationVersion>3</ApplicationVersion>
 
     <!-- .NET MAUI 11 requires Android 7.0 / API 24 or later. -->
     <SupportedOSPlatformVersion>24.0</SupportedOSPlatformVersion>
