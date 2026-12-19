@@ -291,7 +291,7 @@ public class CareerRecommendationService
             ]},
             new CareerQuestion { Number = 10, Text = "When you think about your future career, what matters most to you?", AllowMultiple = true, Options =
             [
-                OptWeighted("q10-salary", "A high-paying career", "💰", "High Salary", 1),
+                OptWeighted("q10-salary", "A high-paying career", "📊", "High Salary", 1),
                 OptWeighted("q10-stable", "A stable and secure career", "🛡️", "Stability", 1),
                 OptWeighted("q10-enjoy", "A career I enjoy and find interesting", "❤️", "Enjoyment", 1),
                 OptWeighted("q10-help", "A career where I can help people", "🤝", "Helping People", 1),
