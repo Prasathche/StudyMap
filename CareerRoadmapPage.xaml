@@ -65,13 +65,14 @@
                                 </CollectionView.ItemTemplate>
                             </CollectionView>
                         </Border>
-                        <Label Text="Timeline" Style="{StaticResource SectionTitleStyle}" />
+                        <Label Text="{Binding SelectedRoadmap.CareerName}" FontSize="17" FontFamily="OpenSansSemibold" TextColor="#17203B" IsVisible="{Binding HasSelectedCareer}" LineBreakMode="WordWrap" />
+                        <Label Text="Timeline" Style="{StaticResource SectionTitleStyle}" IsVisible="{Binding HasSelectedCareer}" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
             </VerticalStackLayout>
         </ScrollView>
 
-        <CollectionView Grid.Row="1" ItemsSource="{Binding Stages}" SelectionMode="None" VerticalScrollBarVisibility="Always">
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Stages}" IsVisible="{Binding HasSelectedCareer}" SelectionMode="None" VerticalScrollBarVisibility="Always">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:CareerStage">
                     <Grid Padding="20,0,20,20" ColumnDefinitions="Auto,*" ColumnSpacing="14">

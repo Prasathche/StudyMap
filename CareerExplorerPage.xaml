@@ -41,7 +41,7 @@
                     <Label Text="Discover careers that match your interests and strengths." FontSize="14" TextColor="{StaticResource Muted}" />
                 </VerticalStackLayout>
                 <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" WidthRequest="42" HeightRequest="42" StrokeThickness="0" VerticalOptions="Center">
-                    <Border.StrokeShape><RoundRectangle CornerRadius="21" /></Border.StrokeShape>
+                    <Border.StrokeShape><Ellipse /></Border.StrokeShape>
                     <Label Text="⌂" FontSize="24" FontAttributes="Bold" TextColor="#7C57F5" HorizontalOptions="Center" VerticalOptions="Center" />
                     <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeTapped" /></Border.GestureRecognizers>
                 </Border>
@@ -69,7 +69,10 @@
                 </HorizontalStackLayout>
             </VerticalStackLayout>
 
-            <Label Text="Careers" Style="{StaticResource SectionTitle}" />
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Careers" Style="{StaticResource SectionTitle}" />
+                <Label x:Name="TotalCareerCountLabel" Grid.Column="1" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Muted}" VerticalOptions="Center" />
+            </Grid>
         </VerticalStackLayout>
 
         <CollectionView Grid.Row="1" x:Name="CareerCollectionView"
@@ -83,11 +86,17 @@
                     <Border Margin="20,0,20,10" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
                         <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
                         <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCareerTapped" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
-                        <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <Border WidthRequest="48" HeightRequest="48" BackgroundColor="{Binding AccentColor}" StrokeThickness="0" VerticalOptions="Start">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                                <Label Text="{Binding Icon}" FontSize="26" HorizontalOptions="Center" VerticalOptions="Center" />
+                            </Border>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
                             <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource Ink}" />
                             <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
                             <Label Text="{Binding Description}" FontSize="13" TextColor="{StaticResource Muted}" MaxLines="3" />
-                        </VerticalStackLayout>
+                            </VerticalStackLayout>
+                        </Grid>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
@@ -105,11 +114,18 @@
                                     <DataTemplate x:DataType="models:Career">
                                         <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
                                             <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
-                                            <VerticalStackLayout Spacing="8">
+                                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCareerTapped" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
+                                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                                <Border WidthRequest="42" HeightRequest="42" BackgroundColor="{Binding AccentColor}" StrokeThickness="0" VerticalOptions="Start">
+                                                    <Border.StrokeShape><RoundRectangle CornerRadius="12" /></Border.StrokeShape>
+                                                    <Label Text="{Binding Icon}" FontSize="23" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                </Border>
+                                                <VerticalStackLayout Grid.Column="1" Spacing="8">
                                                 <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
                                                 <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
                                                 <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
-                                            </VerticalStackLayout>
+                                                </VerticalStackLayout>
+                                            </Grid>
                                         </Border>
                                     </DataTemplate>
                                 </BindableLayout.ItemTemplate>

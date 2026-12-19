@@ -116,7 +116,7 @@
                                     <Label x:Name="BannerTitle" FontFamily="OpenSansSemibold"
                                            FontSize="17" TextColor="{StaticResource Ink}" />
                                     <Label x:Name="BannerDesc" FontSize="12"
-                                           TextColor="{StaticResource Muted}" LineBreakMode="WordWrap" />
+                                           TextColor="#34435F" LineBreakMode="WordWrap" />
                                 </VerticalStackLayout>
                                 <Label x:Name="CareerCountBadge" Grid.Column="2"
                                        FontFamily="OpenSansSemibold" FontSize="22"
@@ -244,8 +244,8 @@
                                     </Border>
                                     <!-- View Details CTA -->
                                     <Border Grid.Column="2" StrokeThickness="0"
-                                            BackgroundColor="{Binding AccentColor}"
-                                            Padding="12,6" VerticalOptions="Center">
+                                            BackgroundColor="#17203B"
+                                            Padding="14,8" VerticalOptions="Center">
                                         <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
                                         <Border.GestureRecognizers>
                                             <TapGestureRecognizer Tapped="OnViewDetailsTapped"

@@ -37,7 +37,7 @@ public class CareersService
                     Icon = "📊",
                     AccentColor = "#A8D8C8",
                     IsPopular = false,
-                    SalaryRangeIndia = "INR 4-18 LPA",
+                    SalaryRangeIndia = "₹4-18 LPA",
                     FutureDemand = "High",
                     EducationPath = "Commerce is a strong foundation. After Class 12, check the current ACCA entry requirements, complete the required ACCA examinations and practical experience, and progress toward ACCA membership.",
                     EntranceExams = new List<string>(),

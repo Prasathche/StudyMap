@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using System.Text.RegularExpressions;
 
 namespace StudyMap.ViewModels;
 
@@ -233,7 +234,7 @@ public class StreamCareersViewModel : INotifyPropertyChanged
                 {
                     "Popular" => c.IsPopular,
                     "Favorite" => c.IsFavorite,
-                    "High Salary" => c.FutureDemand.Contains("Very High", StringComparison.OrdinalIgnoreCase),
+                    "High Salary" => GetMaximumSalaryLpa(c.SalaryRangeIndia) >= 20m,
                     _ => true
                 };
             })
@@ -243,6 +244,24 @@ public class StreamCareersViewModel : INotifyPropertyChanged
 
         _visibleCount = Math.Min(PageSize, _filteredCareers.Count);
         RefreshVisibleCollection();
+    }
+
+    // High Salary is based on the upper end of the stated India salary range,
+    // not on the separate future-demand rating.
+    private static decimal GetMaximumSalaryLpa(string? salaryRange)
+    {
+        if (string.IsNullOrWhiteSpace(salaryRange) ||
+            !salaryRange.Contains("LPA", StringComparison.OrdinalIgnoreCase))
+            return 0m;
+
+        var matches = Regex.Matches(salaryRange, @"\d+(?:\.\d+)?");
+        if (matches.Count == 0)
+            return 0m;
+
+        return decimal.TryParse(matches[matches.Count - 1].Value,
+            System.Globalization.NumberStyles.Number,
+            System.Globalization.CultureInfo.InvariantCulture,
+            out var maximum) ? maximum : 0m;
     }
 
     private void RefreshVisibleCollection()
