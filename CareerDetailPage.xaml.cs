@@ -3,6 +3,7 @@ using System.Text.Json;
 using StudyMap.Models;
 using StudyMap.Services;
 using StudyMap.ViewModels;
+using Microsoft.Maui.Controls;
 
 namespace StudyMap;
 
@@ -11,12 +12,19 @@ public partial class CareerDetailPage : ContentPage
 {
     private readonly CareerDetailsViewModel _vm;
     private string _careerId = string.Empty;
+    private bool _isNavigatingBySwipe;
 
     public CareerDetailPage()
     {
         InitializeComponent();
         _vm = new CareerDetailsViewModel();
         BindingContext = _vm;
+        var swipeLeft = new SwipeGestureRecognizer { Direction = SwipeDirection.Left };
+        swipeLeft.Swiped += OnCareerSwiped;
+        var swipeRight = new SwipeGestureRecognizer { Direction = SwipeDirection.Right };
+        swipeRight.Swiped += OnCareerSwiped;
+        HeroBanner.GestureRecognizers.Add(swipeLeft);
+        HeroBanner.GestureRecognizers.Add(swipeRight);
     }
 
     // ── QueryProperty ────────────────────────────────────────────────
@@ -55,6 +63,29 @@ public partial class CareerDetailPage : ContentPage
             BuildBulletList(CollegesLayout, _vm.Career.TopColleges, "#2F5FAF", "#EEF5FF");
             BuildBulletList(WorkplacesLayout, _vm.Career.Workplaces, "#6A1B9A", "#EDD5F7");
             RelatedCareersCV.ItemsSource = _vm.RelatedCareerObjects;
+        }
+    }
+
+    private async void OnCareerSwiped(object? sender, SwipedEventArgs e)
+    {
+        if (_isNavigatingBySwipe || string.IsNullOrWhiteSpace(_careerId)) return;
+
+        var careers = await new CareersService().GetAllCareersAsync();
+        var currentIndex = careers.FindIndex(c => c.Id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
+        if (currentIndex < 0) return;
+
+        var nextIndex = e.Direction == SwipeDirection.Left ? currentIndex + 1 : currentIndex - 1;
+        if (nextIndex < 0 || nextIndex >= careers.Count) return;
+
+        _isNavigatingBySwipe = true;
+        try
+        {
+            await Shell.Current.GoToAsync(
+                $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(careers[nextIndex].Id)}");
+        }
+        finally
+        {
+            _isNavigatingBySwipe = false;
         }
     }
 
