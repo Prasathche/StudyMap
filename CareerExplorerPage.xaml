@@ -41,9 +41,15 @@
                     <Label Text="Discover careers that match your interests and strengths." FontSize="14" TextColor="{StaticResource Muted}" />
                 </VerticalStackLayout>
                 <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" WidthRequest="44" HeightRequest="44" StrokeThickness="0" Padding="0" VerticalOptions="Center">
+                    <Border BackgroundColor="#FFFFFF" WidthRequest="44" HeightRequest="44" Padding="0" StrokeThickness="0" VerticalOptions="Center" HorizontalOptions="Center">
                     <Border.StrokeShape><Ellipse /></Border.StrokeShape>
-                    <Label Text="⌂" FontSize="22" FontAttributes="Bold" TextColor="#7C57F5" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
-                    <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnHomeTapped" /></Border.GestureRecognizers>
+                    <Border.Shadow>
+                        <Shadow Brush="#18000000" Offset="0,2" Radius="6" Opacity="1" />
+                    </Border.Shadow>
+                    <Path Data="M12,3 L2,12 H5 V21 H10 V15 H14 V21 H19 V12 H22 Z" Fill="#7C57F5" WidthRequest="22" HeightRequest="22" Aspect="Uniform" HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnHomeTapped" />
+                    </Border.GestureRecognizers>
                 </Border>
             </Grid>
 
