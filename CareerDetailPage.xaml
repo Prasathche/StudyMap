@@ -56,7 +56,7 @@
                     <Border.StrokeShape><RoundRectangle CornerRadius="24" /></Border.StrokeShape>
                     <Border.Shadow><Shadow Brush="#18000000" Offset="0,10" Radius="28" Opacity="1" /></Border.Shadow>
                     <Grid RowDefinitions="Auto,Auto">
-                        <Border x:Name="HeroStrip" Grid.Row="0" StrokeThickness="0" MinHeightRequest="104" Padding="20,16">
+                        <Border x:Name="HeroStrip" Grid.Row="0" StrokeThickness="0" HeightRequest="104" Padding="20,16">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop x:Name="StripGradA" Color="#2979FF" Offset="0.0" />
