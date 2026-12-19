@@ -85,13 +85,13 @@ public class CareerDetailsViewModel : INotifyPropertyChanged
     private static string ExtractSalaryFromInsights(Career? career)
     {
         var insight = career?.SalaryInsights?.FirstOrDefault(x =>
-            x.Contains("INR", StringComparison.OrdinalIgnoreCase) &&
+            x.Contains("₹", StringComparison.OrdinalIgnoreCase) &&
             x.Contains("LPA", StringComparison.OrdinalIgnoreCase));
 
         if (string.IsNullOrWhiteSpace(insight))
             return "Not specified";
 
-        var start = insight.IndexOf("INR", StringComparison.OrdinalIgnoreCase);
+        var start = insight.IndexOf("₹", StringComparison.OrdinalIgnoreCase);
         var end = insight.IndexOf("LPA", start, StringComparison.OrdinalIgnoreCase);
 
         if (start < 0 || end <= start)
