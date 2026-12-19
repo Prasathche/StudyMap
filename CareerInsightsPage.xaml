@@ -40,7 +40,7 @@
                 <Grid ColumnDefinitions="Auto,*,Auto">
                     <Border Grid.Column="2" BackgroundColor="{StaticResource Surface}" WidthRequest="44" HeightRequest="44" StrokeThickness="0" Padding="0">
                         <Border BackgroundColor="#FFFFFF" WidthRequest="44" HeightRequest="44" Padding="0" StrokeThickness="0" VerticalOptions="Center" HorizontalOptions="Center">
-                    <Border.StrokeShape><Ellipse /></Border.StrokeShape>
+                    <Ellipse /></Border.StrokeShape>
                     <Border.Shadow>
                         <Shadow Brush="#18000000" Offset="0,2" Radius="6" Opacity="1" />
                     </Border.Shadow>
