@@ -25,6 +25,15 @@ public partial class CareerDetailPage : ContentPage
         swipeRight.Swiped += OnCareerSwiped;
         HeroBanner.GestureRecognizers.Add(swipeLeft);
         HeroBanner.GestureRecognizers.Add(swipeRight);
+
+        // Register the same horizontal gestures on the scrollable body so a
+        // swipe over career information also changes the displayed career.
+        var bodySwipeLeft = new SwipeGestureRecognizer { Direction = SwipeDirection.Left };
+        bodySwipeLeft.Swiped += OnCareerSwiped;
+        var bodySwipeRight = new SwipeGestureRecognizer { Direction = SwipeDirection.Right };
+        bodySwipeRight.Swiped += OnCareerSwiped;
+        CareerDetailsScrollView.GestureRecognizers.Add(bodySwipeLeft);
+        CareerDetailsScrollView.GestureRecognizers.Add(bodySwipeRight);
     }
 
     // ── QueryProperty ────────────────────────────────────────────────
