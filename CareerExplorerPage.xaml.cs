@@ -146,7 +146,7 @@ public partial class CareerExplorerPage : ContentPage
             filtered = filtered.OrderBy(career => career.Name).ToList();
         }
 
-        TotalCareerCountLabel.Text = $"{filtered.Count} careers";
+        TotalCareerCountLabel.Text = $"{_allCareers.Count} total careers";
 
         _filteredCareers = filtered;
         _visibleCount = Math.Min(PageSize, _filteredCareers.Count);
