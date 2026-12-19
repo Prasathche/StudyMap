@@ -107,7 +107,7 @@ public partial class CareerInsightsPage : ContentPage
     {
         IndicatorsLayout.Children.Clear();
 
-        IndicatorsLayout.Children.Add(CreateIndicatorCard("💰", "Earning Potential", string.Empty, insight.SalaryRangeText, insight.SalaryDescription));
+        IndicatorsLayout.Children.Add(CreateIndicatorCard("📊", "Earning Potential", string.Empty, insight.SalaryRangeText, insight.SalaryDescription));
         IndicatorsLayout.Children.Add(CreateIndicatorCard("🧭", "Job Stability", insight.StabilityIndicator, insight.StabilityLevel, insight.StabilityDescription));
         IndicatorsLayout.Children.Add(CreateIndicatorCard("📈", "Future Demand", insight.FutureDemandIndicator, insight.FutureDemandLevel, insight.FutureDemandDescription));
         IndicatorsLayout.Children.Add(CreateIndicatorCard("🎓", "Education & Skill Difficulty", insight.DifficultyIndicator, insight.DifficultyLevel, insight.DifficultyDescription));
