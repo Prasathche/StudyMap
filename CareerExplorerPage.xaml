@@ -69,7 +69,10 @@
                 </HorizontalStackLayout>
             </VerticalStackLayout>
 
-            <Label Text="Careers" Style="{StaticResource SectionTitle}" />
+            <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+                <Label Text="Careers" Style="{StaticResource SectionTitle}" />
+                <Label x:Name="TotalCareerCountLabel" Grid.Column="1" FontSize="13" FontFamily="OpenSansSemibold" TextColor="{StaticResource Muted}" VerticalOptions="Center" />
+            </Grid>
         </VerticalStackLayout>
 
         <CollectionView Grid.Row="1" x:Name="CareerCollectionView"
@@ -105,6 +108,7 @@
                                     <DataTemplate x:DataType="models:Career">
                                         <Border WidthRequest="220" Padding="16" BackgroundColor="{StaticResource Surface}" Stroke="{StaticResource SoftBorder}" StrokeThickness="1">
                                             <Border.StrokeShape><RoundRectangle CornerRadius="16" /></Border.StrokeShape>
+                                            <Border.GestureRecognizers><TapGestureRecognizer Tapped="OnCareerTapped" CommandParameter="{Binding .}" /></Border.GestureRecognizers>
                                             <VerticalStackLayout Spacing="8">
                                                 <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
                                                 <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
