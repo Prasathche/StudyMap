@@ -152,6 +152,8 @@ public class CareerRecommendationService
         var normalizedSignal = Normalize(signal);
         var normalizedEvidence = evidence.Select(Normalize).ToList();
 
+        if (normalizedSignal == "computing & software")
+            return IsCoreComputingCareer(career);
         if (normalizedSignal == "high salary")
             return HasHighSalaryPotential(career);
         if (normalizedSignal == "stability")
@@ -190,6 +192,24 @@ public class CareerRecommendationService
         return aliases.Any(alias => normalizedEvidence.Any(value =>
             value.Equals(Normalize(alias), StringComparison.OrdinalIgnoreCase) ||
             value.Contains(Normalize(alias), StringComparison.OrdinalIgnoreCase)));
+    }
+
+    private static bool IsCoreComputingCareer(Career career)
+    {
+        // Keep broad engineering/technology careers from receiving the same
+        // computing score as software-focused careers merely because they use
+        // programming or mention technology in their description.
+        var name = Normalize(career.Name ?? string.Empty);
+        var coreNameTerms = new[]
+        {
+            "software", "developer", "data scientist", "artificial intelligence",
+            "machine learning", "cybersecurity", "cloud", "computer",
+            "web developer", "app developer", "programmer", "information technology"
+        };
+
+        return career.PreferredSubjects.Any(subject =>
+                   Normalize(subject).Contains("computer", StringComparison.OrdinalIgnoreCase)) ||
+               coreNameTerms.Any(term => name.Contains(term, StringComparison.OrdinalIgnoreCase));
     }
 
     private static bool HasHighSalaryPotential(Career career)
