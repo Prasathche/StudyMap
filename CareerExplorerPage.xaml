@@ -41,8 +41,7 @@
                     <Label Text="Discover careers that match your interests and strengths." FontSize="14" TextColor="{StaticResource Muted}" />
                 </VerticalStackLayout>
                 <Border Grid.Column="1" BackgroundColor="{StaticResource Surface}" WidthRequest="44" HeightRequest="44" StrokeThickness="0" Padding="0" VerticalOptions="Center">
-                    <Border BackgroundColor="#FFFFFF" WidthRequest="44" HeightRequest="44" Padding="0" StrokeThickness="0" VerticalOptions="Center" HorizontalOptions="Center">
-                    <Ellipse /></Border.StrokeShape>
+                    <Border.StrokeShape><Ellipse /></Border.StrokeShape>
                     <Border.Shadow>
                         <Shadow Brush="#18000000" Offset="0,2" Radius="6" Opacity="1" />
                     </Border.Shadow>
