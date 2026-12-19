@@ -76,7 +76,7 @@
                         </Border>
                         <Grid Grid.Row="1" BackgroundColor="{StaticResource Surface}" ColumnDefinitions="*,*,*" Padding="14,16,14,16" ColumnSpacing="8">
                             <VerticalStackLayout Spacing="3" HorizontalOptions="Center">
-                                <Label Text="&#128176; Salary" FontSize="11" TextColor="{StaticResource Muted}" HorizontalOptions="Center" />
+                                <Label Text="&#128202; Salary" FontSize="11" TextColor="{StaticResource Muted}" HorizontalOptions="Center" />
                                 <Label Text="{Binding Career.SalaryRangeIndia}" x:Name="SalaryLabel" FontFamily="OpenSansSemibold" FontSize="13" TextColor="{StaticResource Ink}" HorizontalOptions="Fill" HorizontalTextAlignment="Center" LineBreakMode="WordWrap" />
                             </VerticalStackLayout>
                             <BoxView Grid.Column="0" WidthRequest="1" Color="{StaticResource SoftBorder}" HorizontalOptions="End" VerticalOptions="Fill" Margin="0,4" />
