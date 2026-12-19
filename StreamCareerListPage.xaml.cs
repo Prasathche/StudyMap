@@ -190,6 +190,7 @@ public partial class StreamCareerListPage : ContentPage
                 BannerIcon.Text = "\U0001f52c";
                 BannerTitle.Text = "Science Stream";
                 BannerDesc.Text = "Technology, Healthcare & Engineering";
+                StreamSubtitleLabel.TextColor = Color.FromArgb("#34435F");
                 SetGradient(HdrGradA, HdrGradB, "#E3F2FD", "#BBDEFB");
                 SetGradient(BannerGradA, BannerGradB, "#E3F2FD", "#BBDEFB");
                 break;
@@ -198,6 +199,7 @@ public partial class StreamCareerListPage : ContentPage
                 BannerIcon.Text = "\U0001f4c8";
                 BannerTitle.Text = "Commerce Stream";
                 BannerDesc.Text = "Business, Finance & Economics";
+                StreamSubtitleLabel.TextColor = Color.FromArgb("#35564F");
                 SetGradient(HdrGradA, HdrGradB, "#E8F5E9", "#C8E6C9");
                 SetGradient(BannerGradA, BannerGradB, "#E8F5E9", "#C8E6C9");
                 break;
@@ -206,6 +208,7 @@ public partial class StreamCareerListPage : ContentPage
                 BannerIcon.Text = "\U0001f3a8";
                 BannerTitle.Text = "Arts Stream";
                 BannerDesc.Text = "Design, Media & Social Sciences";
+                StreamSubtitleLabel.TextColor = Color.FromArgb("#553B60");
                 SetGradient(HdrGradA, HdrGradB, "#F3E5F5", "#E1BEE7");
                 SetGradient(BannerGradA, BannerGradB, "#F3E5F5", "#E1BEE7");
                 break;
