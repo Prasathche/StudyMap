@@ -37,11 +37,11 @@
                     <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
                     <Label Text="&#127919;" FontSize="30" HorizontalTextAlignment="Center" />
                 </Border>
-                <Border Grid.Column="2" BackgroundColor="{StaticResource Surface}" WidthRequest="42" HeightRequest="42"
-                        StrokeThickness="0" VerticalOptions="Center">
+                <Border Grid.Column="2" BackgroundColor="{StaticResource Surface}" WidthRequest="44" HeightRequest="44"
+                        StrokeThickness="0" Padding="0" VerticalOptions="Center">
                     <Border.StrokeShape><Ellipse /></Border.StrokeShape>
-                    <Label Text="⌂" FontSize="24" FontAttributes="Bold" TextColor="#7C57F5"
-                           HorizontalOptions="Center" VerticalOptions="Center" />
+                    <Label Text="⌂" FontSize="22" FontAttributes="Bold" TextColor="#7C57F5"
+                           HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
                     <Border.GestureRecognizers>
                         <TapGestureRecognizer Tapped="OnHomeTapped" />
                     </Border.GestureRecognizers>
