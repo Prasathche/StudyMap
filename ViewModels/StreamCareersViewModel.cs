@@ -258,7 +258,7 @@ public class StreamCareersViewModel : INotifyPropertyChanged
         if (matches.Count == 0)
             return 0m;
 
-        return decimal.TryParse(matches[^1].Value,
+        return decimal.TryParse(matches[matches.Count - 1].Value,
             System.Globalization.NumberStyles.Number,
             System.Globalization.CultureInfo.InvariantCulture,
             out var maximum) ? maximum : 0m;
