@@ -10,6 +10,13 @@ public class Career
 
 	public string Category { get; set; } = string.Empty;
 
+	public string DisplayCategory => Category switch
+	{
+		"Arts" => "Arts & Creative Studies",
+		"Humanities" => "Humanities & Social Sciences",
+		_ => Category
+	};
+
 	public string Icon { get; set; } = string.Empty;
 
 	public string AccentColor { get; set; } = "#F6A64F";
