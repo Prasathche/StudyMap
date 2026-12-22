@@ -56,10 +56,12 @@ public class StreamSelectionViewModel : INotifyPropertyChanged
         int scienceCount  = allCareers.Count(c => c.Category.Equals("Science",  StringComparison.OrdinalIgnoreCase));
         int commerceCount = allCareers.Count(c => c.Category.Equals("Commerce", StringComparison.OrdinalIgnoreCase));
         int artsCount     = allCareers.Count(c => c.Category.Equals("Arts",     StringComparison.OrdinalIgnoreCase));
+        int humanitiesCount = allCareers.Count(c => c.Category.Equals("Humanities", StringComparison.OrdinalIgnoreCase));
 
         var scienceFeatured  = allCareers.Where(c => c.Category.Equals("Science",  StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
         var commerceFeatured = allCareers.Where(c => c.Category.Equals("Commerce", StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
         var artsFeatured     = allCareers.Where(c => c.Category.Equals("Arts",     StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
+        var humanitiesFeatured = allCareers.Where(c => c.Category.Equals("Humanities", StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
 
         Streams.Clear();
 
@@ -103,6 +105,20 @@ public class StreamSelectionViewModel : INotifyPropertyChanged
             GradientEndColor   = "#E1BEE7",
             CareerCount        = artsCount,
             FeaturedCareers    = artsFeatured
+        });
+
+        Streams.Add(new Models.Stream
+        {
+            Id = "humanities",
+            Name = "Humanities",
+            Description = "Explore law, psychology, history, social sciences, public service and media.",
+            TagLine = "For curious minds who want to understand people and society",
+            Icon = "📚",
+            AccentColor = "#455A64",
+            GradientStartColor = "#E3ECEF",
+            GradientEndColor = "#CFD8DC",
+            CareerCount = humanitiesCount,
+            FeaturedCareers = humanitiesFeatured
         });
     }
 
