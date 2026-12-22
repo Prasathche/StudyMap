@@ -259,6 +259,10 @@ public partial class CareerDetailPage : ContentPage
                 HeroGradA.Color = Color.FromArgb("#F3E5F5");
                 HeroGradB.Color = Color.FromArgb("#E1BEE7");
                 break;
+            case "humanities":
+                HeroGradA.Color = Color.FromArgb("#E0F2F1");
+                HeroGradB.Color = Color.FromArgb("#B2DFDB");
+                break;
         }
     }
 
