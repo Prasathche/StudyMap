@@ -163,8 +163,14 @@ public partial class StreamCareerListPage : ContentPage
 
     private void UpdateHeaderLabels(string streamName)
     {
-        StreamTitleLabel.Text = $"{streamName} Careers";
-        StreamSubtitleLabel.Text = $"Explore all {streamName.ToLower()} career options";
+        var displayName = streamName.ToLowerInvariant() switch
+        {
+            "arts" => "Arts & Creative Studies",
+            "humanities" => "Humanities & Social Sciences",
+            _ => streamName
+        };
+        StreamTitleLabel.Text = $"{displayName} Careers";
+        StreamSubtitleLabel.Text = $"Explore career options in {displayName}";
     }
 
     private void UpdateResultsLabel()
@@ -206,8 +212,8 @@ public partial class StreamCareerListPage : ContentPage
             case "arts":
                 StreamIconLabel.Text = "\U0001f3a8";
                 BannerIcon.Text = "\U0001f3a8";
-                BannerTitle.Text = "Arts Stream";
-                BannerDesc.Text = "Design, Media & Social Sciences";
+                BannerTitle.Text = "Arts & Creative Studies";
+                BannerDesc.Text = "Visual Arts, Design, Film & Performing Arts";
                 StreamSubtitleLabel.TextColor = Color.FromArgb("#553B60");
                 SetGradient(HdrGradA, HdrGradB, "#F3E5F5", "#E1BEE7");
                 SetGradient(BannerGradA, BannerGradB, "#F3E5F5", "#E1BEE7");
@@ -215,7 +221,7 @@ public partial class StreamCareerListPage : ContentPage
             case "humanities":
                 StreamIconLabel.Text = "📚";
                 BannerIcon.Text = "📚";
-                BannerTitle.Text = "Humanities Stream";
+                BannerTitle.Text = "Humanities & Social Sciences";
                 BannerDesc.Text = "People, Society, History & Public Service";
                 StreamSubtitleLabel.TextColor = Color.FromArgb("#455A64");
                 SetGradient(HdrGradA, HdrGradB, "#E3ECEF", "#CFD8DC");
