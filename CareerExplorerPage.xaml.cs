@@ -219,6 +219,7 @@ public partial class CareerExplorerPage : ContentPage
         SetCategoryButtonState(ScienceCategoryButton, _selectedCategory == "Science");
         SetCategoryButtonState(CommerceCategoryButton, _selectedCategory == "Commerce");
         SetCategoryButtonState(ArtsCategoryButton, _selectedCategory == "Arts");
+        SetCategoryButtonState(HumanitiesCategoryButton, _selectedCategory == "Humanities");
     }
 
     private static void SetCategoryButtonState(Button button, bool isSelected)
