@@ -137,9 +137,9 @@ public partial class CareerDetailPage : ContentPage
             PageRoot.Scale = 0.92;
             PageRoot.Opacity = 0.90;
             await Task.WhenAll(
-                PageRoot.TranslateToAsync(0, 0, 300, Easing.CubicOut),
-                PageRoot.RotateToAsync(0, 300, Easing.CubicOut),
-                PageRoot.ScaleToAsync(1, 300, Easing.CubicOut),
+                PageRoot.TranslateToAsync(0, 0, 260, Easing.CubicOut),
+                PageRoot.RotateToAsync(0, 260, Easing.CubicOut),
+                PageRoot.ScaleToAsync(1, 260, Easing.CubicOut),
                 PageRoot.FadeToAsync(1, 260, Easing.CubicOut));
         }
     }
@@ -215,10 +215,10 @@ public partial class CareerDetailPage : ContentPage
             var offset = direction == SwipeDirection.Left ? -travelDistance : travelDistance;
             var tilt = direction == SwipeDirection.Left ? -9d : 9d;
             await Task.WhenAll(
-                PageRoot.TranslateToAsync(offset, 0, 240, Easing.CubicIn),
-                PageRoot.RotateToAsync(tilt, 240, Easing.CubicIn),
-                PageRoot.ScaleToAsync(0.90, 240, Easing.CubicIn),
-                PageRoot.FadeToAsync(0.72, 220, Easing.CubicIn));
+                PageRoot.TranslateToAsync(offset, 0, 200, Easing.CubicIn),
+                PageRoot.RotateToAsync(tilt, 200, Easing.CubicIn),
+                PageRoot.ScaleToAsync(0.90, 200, Easing.CubicIn),
+                PageRoot.FadeToAsync(0.72, 200, Easing.CubicIn));
 
             _pendingEntryOffset = direction == SwipeDirection.Left
                 ? travelDistance
