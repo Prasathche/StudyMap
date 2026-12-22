@@ -13,6 +13,7 @@ public partial class CareerDetailPage : ContentPage
     private readonly CareerDetailsViewModel _vm;
     private string _careerId = string.Empty;
     private bool _isNavigatingBySwipe;
+    private CareerSwipeTouchListener? _scrollTouchListener;
 
     public CareerDetailPage()
     {
@@ -26,14 +27,77 @@ public partial class CareerDetailPage : ContentPage
         HeroBanner.GestureRecognizers.Add(swipeLeft);
         HeroBanner.GestureRecognizers.Add(swipeRight);
 
-        // Register the same horizontal gestures on the scrollable body so a
-        // swipe over career information also changes the displayed career.
-        var bodySwipeLeft = new SwipeGestureRecognizer { Direction = SwipeDirection.Left };
-        bodySwipeLeft.Swiped += OnCareerSwiped;
-        var bodySwipeRight = new SwipeGestureRecognizer { Direction = SwipeDirection.Right };
-        bodySwipeRight.Swiped += OnCareerSwiped;
-        CareerDetailsScrollView.GestureRecognizers.Add(bodySwipeLeft);
-        CareerDetailsScrollView.GestureRecognizers.Add(bodySwipeRight);
+        // Observe horizontal gestures without consuming touch events. Returning
+        // false lets the native ScrollView keep full control of vertical scrolling.
+        CareerDetailsScrollView.HandlerChanged += OnCareerDetailsScrollViewHandlerChanged;
+        AttachCareerSwipeListener();
+    }
+
+    private void OnCareerDetailsScrollViewHandlerChanged(object? sender, EventArgs e)
+    {
+        AttachCareerSwipeListener();
+    }
+
+    private void AttachCareerSwipeListener()
+    {
+        if (CareerDetailsScrollView.Handler?.PlatformView is not Android.Views.View platformView)
+            return;
+
+        _scrollTouchListener ??= new CareerSwipeTouchListener(direction =>
+        {
+            MainThread.BeginInvokeOnMainThread(() => _ = NavigateCareerAsync(direction));
+        });
+
+        platformView.SetOnTouchListener(_scrollTouchListener);
+    }
+
+    // A passive native touch listener distinguishes horizontal swipes from
+    // vertical/diagonal scrolling and never consumes the ScrollView's events.
+    private sealed class CareerSwipeTouchListener : Java.Lang.Object, Android.Views.View.IOnTouchListener
+    {
+        private readonly Action<SwipeDirection> _onSwipe;
+        private float _startX;
+        private float _startY;
+
+        public CareerSwipeTouchListener(Action<SwipeDirection> onSwipe)
+        {
+            _onSwipe = onSwipe;
+        }
+
+        public bool OnTouch(Android.Views.View? view, Android.Views.MotionEvent? motionEvent)
+        {
+            if (motionEvent is null)
+                return false;
+
+            switch (motionEvent.ActionMasked)
+            {
+                case Android.Views.MotionEventActions.Down:
+                    _startX = motionEvent.GetX();
+                    _startY = motionEvent.GetY();
+                    break;
+
+                case Android.Views.MotionEventActions.Up:
+                    var deltaX = motionEvent.GetX() - _startX;
+                    var deltaY = motionEvent.GetY() - _startY;
+                    var threshold = 80f * (view?.Resources?.DisplayMetrics?.Density ?? 1f);
+
+                    // Require a clearly dominant horizontal movement. Vertical
+                    // and diagonal gestures are left to the native scroller.
+                    if (Math.Abs(deltaX) >= threshold &&
+                        Math.Abs(deltaX) > Math.Abs(deltaY) * 1.5f)
+                    {
+                        _onSwipe(deltaX < 0
+                            ? SwipeDirection.Left
+                            : SwipeDirection.Right);
+                    }
+                    break;
+
+                case Android.Views.MotionEventActions.Cancel:
+                    break;
+            }
+
+            return false;
+        }
     }
 
     // ── QueryProperty ────────────────────────────────────────────────
@@ -77,23 +141,40 @@ public partial class CareerDetailPage : ContentPage
 
     private async void OnCareerSwiped(object? sender, SwipedEventArgs e)
     {
-        if (_isNavigatingBySwipe || string.IsNullOrWhiteSpace(_careerId)) return;
+        await NavigateCareerAsync(e.Direction);
+    }
+
+    private async Task NavigateCareerAsync(SwipeDirection direction)
+    {
+        if (_isNavigatingBySwipe || string.IsNullOrWhiteSpace(_careerId))
+            return;
 
         var careers = await new CareersService().GetAllCareersAsync();
-        var currentIndex = careers.FindIndex(c => c.Id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
-        if (currentIndex < 0) return;
+        var currentIndex = careers.FindIndex(c =>
+            c.Id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
+        if (currentIndex < 0)
+            return;
 
-        var nextIndex = e.Direction == SwipeDirection.Left ? currentIndex + 1 : currentIndex - 1;
-        if (nextIndex < 0 || nextIndex >= careers.Count) return;
+        var nextIndex = direction == SwipeDirection.Left
+            ? currentIndex + 1
+            : currentIndex - 1;
+
+        if (nextIndex < 0 || nextIndex >= careers.Count)
+            return;
 
         _isNavigatingBySwipe = true;
         try
         {
+            // A short directional movement gives navigation a lighter,
+            // deliberate feel without animating or replacing the page body.
+            var offset = direction == SwipeDirection.Left ? -18d : 18d;
+            await CareerDetailsScrollView.TranslateTo(offset, 0, 90, Easing.CubicIn);
             await Shell.Current.GoToAsync(
                 $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(careers[nextIndex].Id)}");
         }
         finally
         {
+            CareerDetailsScrollView.TranslationX = 0;
             _isNavigatingBySwipe = false;
         }
     }
