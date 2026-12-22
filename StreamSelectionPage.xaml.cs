@@ -19,6 +19,11 @@ public partial class StreamSelectionPage : ContentPage
         base.OnAppearing();
         // Animate cards in on appear
         await AnimateCardsIn();
+        var careers = await new CareersService().GetAllCareersAsync();
+        ScienceCountLabel.Text = $"{careers.Count(c => c.Category.Equals("Science", StringComparison.OrdinalIgnoreCase))} Careers Available";
+        CommerceCountLabel.Text = $"{careers.Count(c => c.Category.Equals("Commerce", StringComparison.OrdinalIgnoreCase))} Careers Available";
+        ArtsCountLabel.Text = $"{careers.Count(c => c.Category.Equals("Arts", StringComparison.OrdinalIgnoreCase))} Careers Available";
+        HumanitiesCountLabel.Text = $"{careers.Count(c => c.Category.Equals("Humanities", StringComparison.OrdinalIgnoreCase))} Careers Available";
     }
 
     private async Task AnimateCardsIn()
