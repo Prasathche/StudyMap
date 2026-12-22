@@ -148,7 +148,7 @@ public class StreamCareersViewModel : INotifyPropertyChanged
 
             var all = await _careersService.GetAllCareersAsync();
             _streamCareersRaw = all
-                .Where(c => c.Category.Equals(streamName, StringComparison.OrdinalIgnoreCase))
+                .Where(c => c.Category.Equals(streamName, StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals(streamName, StringComparison.OrdinalIgnoreCase)))
                 .ToList();
 
             foreach (var c in _streamCareersRaw)
