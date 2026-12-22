@@ -168,7 +168,7 @@ public partial class CareerDetailPage : ContentPage
             // A short directional movement gives navigation a lighter,
             // deliberate feel without animating or replacing the page body.
             var offset = direction == SwipeDirection.Left ? -18d : 18d;
-            await CareerDetailsScrollView.TranslateTo(offset, 0, 90, Easing.CubicIn);
+            await CareerDetailsScrollView.TranslateToAsync(offset, 0, 90, Easing.CubicIn);
             await Shell.Current.GoToAsync(
                 $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(careers[nextIndex].Id)}");
         }
