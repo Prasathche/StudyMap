@@ -232,7 +232,12 @@ public partial class CareerDetailPage : ContentPage
     {
         HeroIconLabel.Text = career.Icon;
         CareerNameLabel.Text = career.Name;
-        CategoryLabel.Text = $"{career.Category} Stream";
+        CategoryLabel.Text = career.Category switch
+        {
+            "Arts" => "Arts & Creative Studies",
+            "Humanities" => "Humanities & Social Sciences",
+            _ => $"{career.Category} Stream"
+        };
 
         // Salary, demand and stream are bound directly from the Career model in XAML.
         DescriptionLabel.Text = career.Description;
