@@ -132,11 +132,15 @@ public partial class CareerDetailPage : ContentPage
         {
             var entryOffset = _pendingEntryOffset;
             _pendingEntryOffset = 0;
-            TranslationX = entryOffset;
-            Opacity = 0.96;
+            PageRoot.TranslationX = entryOffset;
+            PageRoot.Rotation = entryOffset > 0 ? 7 : -7;
+            PageRoot.Scale = 0.92;
+            PageRoot.Opacity = 0.90;
             await Task.WhenAll(
-                this.TranslateToAsync(0, 0, 320, Easing.CubicOut),
-                this.FadeToAsync(1, 300, Easing.CubicOut));
+                PageRoot.TranslateToAsync(0, 0, 300, Easing.CubicOut),
+                PageRoot.RotateToAsync(0, 300, Easing.CubicOut),
+                PageRoot.ScaleToAsync(1, 300, Easing.CubicOut),
+                PageRoot.FadeToAsync(1, 260, Easing.CubicOut));
         }
     }
 
@@ -205,21 +209,22 @@ public partial class CareerDetailPage : ContentPage
         _isNavigatingBySwipe = true;
         try
         {
-            // Use a longer horizontal movement with a subtle fade.
-            // The incoming page starts beyond the opposite edge and settles
-            // smoothly, avoiding the abrupt short nudge.
-            var travelDistance = Math.Max(Width * 0.22, 48);
+            // Card-swipe effect: tilt the full career page slightly, shrink it
+            // and move it off-screen in the swipe direction.
+            var travelDistance = Math.Max(Width * 0.90, 280);
             var offset = direction == SwipeDirection.Left ? -travelDistance : travelDistance;
+            var tilt = direction == SwipeDirection.Left ? -9d : 9d;
             await Task.WhenAll(
-                this.TranslateToAsync(offset, 0, 220, Easing.CubicInOut),
-                this.FadeToAsync(0.96, 220, Easing.CubicInOut));
+                PageRoot.TranslateToAsync(offset, 0, 240, Easing.CubicIn),
+                PageRoot.RotateToAsync(tilt, 240, Easing.CubicIn),
+                PageRoot.ScaleToAsync(0.90, 240, Easing.CubicIn),
+                PageRoot.FadeToAsync(0.72, 220, Easing.CubicIn));
 
             _pendingEntryOffset = direction == SwipeDirection.Left
                 ? travelDistance
                 : -travelDistance;
 
-            // Disable Shell's built-in transition so it does not compete with
-            // the custom horizontal slide animation.
+            // The next page enters from the opposite side as a fresh card.
             await Shell.Current.GoToAsync(
                 $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(nextCareerId)}", false);
         }
