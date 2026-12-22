@@ -55,12 +55,12 @@ public class StreamSelectionViewModel : INotifyPropertyChanged
 
         int scienceCount  = allCareers.Count(c => c.Category.Equals("Science",  StringComparison.OrdinalIgnoreCase));
         int commerceCount = allCareers.Count(c => c.Category.Equals("Commerce", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Commerce", StringComparison.OrdinalIgnoreCase)));
-        int artsCount     = allCareers.Count(c => c.Category.Equals("Arts",     StringComparison.OrdinalIgnoreCase));
+        int artsCount     = allCareers.Count(c => c.Category.Equals("Arts", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Arts", StringComparison.OrdinalIgnoreCase)));
         int humanitiesCount = allCareers.Count(c => c.Category.Equals("Humanities", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Humanities", StringComparison.OrdinalIgnoreCase)));
 
         var scienceFeatured  = allCareers.Where(c => c.Category.Equals("Science",  StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
         var commerceFeatured = allCareers.Where(c => (c.Category.Equals("Commerce", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Commerce", StringComparison.OrdinalIgnoreCase))) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
-        var artsFeatured     = allCareers.Where(c => c.Category.Equals("Arts",     StringComparison.OrdinalIgnoreCase) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
+        var artsFeatured     = allCareers.Where(c => (c.Category.Equals("Arts", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Arts", StringComparison.OrdinalIgnoreCase))) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
         var humanitiesFeatured = allCareers.Where(c => (c.Category.Equals("Humanities", StringComparison.OrdinalIgnoreCase) || c.AdditionalPathways.Any(p => p.Equals("Humanities", StringComparison.OrdinalIgnoreCase))) && c.IsPopular).Take(3).Select(c => c.Name).ToList();
 
         Streams.Clear();
