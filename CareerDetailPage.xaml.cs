@@ -640,10 +640,11 @@ public partial class CareerDetailPage : ContentPage
 
     private async void OnBackTapped(object? sender, EventArgs e)
     {
-        // Clear any card-swipe transforms before returning to Career Explorer.
-        // This prevents a partially translated/scaled page from being retained.
+        // Swipe navigation can leave earlier CareerDetailPage routes in the
+        // Shell stack. Always return to the Career Explorer landing tab rather
+        // than revealing a previously swiped career from that stale stack.
         ResetPageCardTransform();
-        await Shell.Current.GoToAsync("..", false);
+        await Shell.Current.GoToAsync("//Explore", false);
     }
 
     private async void OnRelatedCareerTapped(object? sender, TappedEventArgs e)
