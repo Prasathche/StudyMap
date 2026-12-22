@@ -23,7 +23,7 @@ public partial class StreamSelectionPage : ContentPage
 
     private async Task AnimateCardsIn()
     {
-        var cards = new[] { scienceCard, commerceCard, artsCard, notSureCard };
+        var cards = new[] { scienceCard, commerceCard, artsCard, humanitiesCard, notSureCard };
         foreach (var card in cards)
         {
             card.Opacity = 0;
@@ -61,6 +61,13 @@ public partial class StreamSelectionPage : ContentPage
         await AnimateTap(artsCard);
         await Shell.Current.GoToAsync(
             $"{nameof(StreamCareerListPage)}?streamName=Arts");
+    }
+
+    private async void OnHumanitiesClicked(object? sender, EventArgs e)
+    {
+        await AnimateTap(humanitiesCard);
+        await Shell.Current.GoToAsync(
+            $"{nameof(StreamCareerListPage)}?streamName=Humanities");
     }
 
     private async void OnNotSureTapped(object? sender, EventArgs e)
