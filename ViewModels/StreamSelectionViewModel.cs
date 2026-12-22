@@ -96,8 +96,8 @@ public class StreamSelectionViewModel : INotifyPropertyChanged
                 Streams.Add(new Models.Stream
         {
             Id                 = "arts",
-            Name               = "Arts",
-            Description        = "Uncover careers in design, law, media, social sciences & humanities.",
+            Name               = "Arts & Creative Studies",
+            Description        = "Explore visual arts, design, animation, fashion, film and performing arts careers.",
             TagLine            = "For creative souls who shape culture",
             Icon               = "🎨",
             AccentColor        = "#7B1FA2",
@@ -110,7 +110,7 @@ public class StreamSelectionViewModel : INotifyPropertyChanged
         Streams.Add(new Models.Stream
         {
             Id = "humanities",
-            Name = "Humanities",
+            Name = "Humanities & Social Sciences",
             Description = "Explore law, psychology, history, social sciences, public service and media.",
             TagLine = "For curious minds who want to understand people and society",
             Icon = "📚",
