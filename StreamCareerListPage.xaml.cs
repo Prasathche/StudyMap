@@ -212,6 +212,15 @@ public partial class StreamCareerListPage : ContentPage
                 SetGradient(HdrGradA, HdrGradB, "#F3E5F5", "#E1BEE7");
                 SetGradient(BannerGradA, BannerGradB, "#F3E5F5", "#E1BEE7");
                 break;
+            case "humanities":
+                StreamIconLabel.Text = "📚";
+                BannerIcon.Text = "📚";
+                BannerTitle.Text = "Humanities Stream";
+                BannerDesc.Text = "People, Society, History & Public Service";
+                StreamSubtitleLabel.TextColor = Color.FromArgb("#455A64");
+                SetGradient(HdrGradA, HdrGradB, "#E3ECEF", "#CFD8DC");
+                SetGradient(BannerGradA, BannerGradB, "#E3ECEF", "#CFD8DC");
+                break;
         }
     }
 
