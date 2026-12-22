@@ -13,7 +13,18 @@ public partial class CareerDetailPage : ContentPage
     private readonly CareerDetailsViewModel _vm;
     private string _careerId = string.Empty;
     private bool _isNavigatingBySwipe;
+    private static List<string> _careerSwipeOrder = [];
+    private static double _pendingEntryOffset;
     private CareerSwipeTouchListener? _scrollTouchListener;
+
+    public static void SetSwipeOrder(IEnumerable<Career> careers)
+    {
+        _careerSwipeOrder = careers
+            .Select(career => career.Id)
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+    }
 
     public CareerDetailPage()
     {
@@ -116,6 +127,17 @@ public partial class CareerDetailPage : ContentPage
 
         if (!string.IsNullOrWhiteSpace(_careerId))
             await LoadCareerAsync(_careerId);
+
+        if (Math.Abs(_pendingEntryOffset) > 0.1)
+        {
+            var entryOffset = _pendingEntryOffset;
+            _pendingEntryOffset = 0;
+            TranslationX = entryOffset;
+            Opacity = 0.85;
+            await Task.WhenAll(
+                TranslateToAsync(0, 0, 260, Easing.CubicOut),
+                FadeToAsync(1, 240, Easing.CubicOut));
+        }
     }
 
     // ── Data loading ─────────────────────────────────────────────────
@@ -149,9 +171,25 @@ public partial class CareerDetailPage : ContentPage
         if (_isNavigatingBySwipe || string.IsNullOrWhiteSpace(_careerId))
             return;
 
-        var careers = await new CareersService().GetAllCareersAsync();
-        var currentIndex = careers.FindIndex(c =>
-            c.Id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
+        var catalogue = await new CareersService().GetAllCareersAsync();
+        var orderedIds = _careerSwipeOrder.Count > 0
+            ? _careerSwipeOrder
+            : catalogue.OrderBy(career => career.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(career => career.Id).ToList();
+
+        var currentIndex = orderedIds.FindIndex(id =>
+            id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
+
+        // If this page was opened outside Career Explorer, use the complete
+        // alphabetical catalogue rather than retaining an unrelated old list.
+        if (currentIndex < 0)
+        {
+            orderedIds = catalogue.OrderBy(career => career.Name, StringComparer.OrdinalIgnoreCase)
+                .Select(career => career.Id).ToList();
+            currentIndex = orderedIds.FindIndex(id =>
+                id.Equals(_careerId, StringComparison.OrdinalIgnoreCase));
+        }
+
         if (currentIndex < 0)
             return;
 
@@ -159,22 +197,32 @@ public partial class CareerDetailPage : ContentPage
             ? currentIndex + 1
             : currentIndex - 1;
 
-        if (nextIndex < 0 || nextIndex >= careers.Count)
+        if (nextIndex < 0 || nextIndex >= orderedIds.Count)
             return;
+
+        var nextCareerId = orderedIds[nextIndex];
 
         _isNavigatingBySwipe = true;
         try
         {
-            // A short directional movement gives navigation a lighter,
-            // deliberate feel without animating or replacing the page body.
-            var offset = direction == SwipeDirection.Left ? -18d : 18d;
-            await CareerDetailsScrollView.TranslateToAsync(offset, 0, 90, Easing.CubicIn);
+            // Move the outgoing page gently, then let the incoming page
+            // complete a longer slide/fade so the career change is perceptible.
+            var offset = direction == SwipeDirection.Left ? -Width * 0.12 : Width * 0.12;
+            await Task.WhenAll(
+                TranslateToAsync(offset, 0, 150, Easing.CubicIn),
+                FadeToAsync(0.88, 150, Easing.CubicIn));
+
+            _pendingEntryOffset = direction == SwipeDirection.Left
+                ? Math.Max(Width * 0.12, 36)
+                : -Math.Max(Width * 0.12, 36);
+
             await Shell.Current.GoToAsync(
-                $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(careers[nextIndex].Id)}");
+                $"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(nextCareerId)}");
         }
         finally
         {
-            CareerDetailsScrollView.TranslationX = 0;
+            TranslationX = 0;
+            Opacity = 1;
             _isNavigatingBySwipe = false;
         }
     }
