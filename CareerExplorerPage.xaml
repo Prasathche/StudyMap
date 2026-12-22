@@ -101,7 +101,7 @@
                             </Border>
                             <VerticalStackLayout Grid.Column="1" Spacing="6">
                             <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="17" TextColor="{StaticResource Ink}" />
-                            <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
+                            <Label Text="{Binding DisplayCategory}" FontSize="13" TextColor="{StaticResource Accent}" />
                             <Label Text="{Binding Description}" FontSize="13" TextColor="{StaticResource Muted}" MaxLines="3" />
                             </VerticalStackLayout>
                         </Grid>
@@ -130,7 +130,7 @@
                                                 </Border>
                                                 <VerticalStackLayout Grid.Column="1" Spacing="8">
                                                 <Label Text="{Binding Name}" FontFamily="OpenSansSemibold" FontSize="16" TextColor="{StaticResource Ink}" />
-                                                <Label Text="{Binding Category}" FontSize="13" TextColor="{StaticResource Accent}" />
+                                                <Label Text="{Binding DisplayCategory}" FontSize="13" TextColor="{StaticResource Accent}" />
                                                 <Label Text="{Binding Description}" FontSize="12" TextColor="{StaticResource Muted}" MaxLines="4" />
                                                 </VerticalStackLayout>
                                             </Grid>
