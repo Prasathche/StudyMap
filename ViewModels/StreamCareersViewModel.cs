@@ -212,6 +212,13 @@ public class StreamCareersViewModel : INotifyPropertyChanged
                 SelectedStreamGradientStart = "#F3E5F5";
                 SelectedStreamGradientEnd = "#E1BEE7";
                 break;
+            case "humanities":
+                SelectedStreamIcon = "📚";
+                SelectedStreamDescription = "Law, Psychology, History, Social Sciences & Public Service";
+                SelectedStreamAccentColor = "#455A64";
+                SelectedStreamGradientStart = "#E3ECEF";
+                SelectedStreamGradientEnd = "#CFD8DC";
+                break;
         }
     }
 
