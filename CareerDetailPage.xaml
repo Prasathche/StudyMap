@@ -30,7 +30,7 @@
         </Style>
     </ContentPage.Resources>
 
-    <Grid RowDefinitions="Auto,*">
+    <Grid x:Name="PageRoot" RowDefinitions="Auto,*">
 
         <!-- Header -->
         <Border Grid.Row="0" StrokeThickness="0" Padding="20,28,20,0" x:Name="HeroBanner">
