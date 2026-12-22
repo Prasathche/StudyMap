@@ -93,7 +93,12 @@ public partial class CareerExplorerPage : ContentPage
     private void OnCategoryClicked(object? sender, EventArgs e)
     {
         if (sender is not Button button) return;
-        _selectedCategory = button.Text;
+        _selectedCategory = button.Text switch
+        {
+            "Arts & Creative Studies" => "Arts",
+            "Humanities & Social Sciences" => "Humanities",
+            _ => button.Text
+        };
         ApplyCategoryStyles();
         ApplyFilters();
     }
