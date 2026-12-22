@@ -135,8 +135,8 @@ public partial class CareerDetailPage : ContentPage
             TranslationX = entryOffset;
             Opacity = 0.85;
             await Task.WhenAll(
-                TranslateToAsync(0, 0, 260, Easing.CubicOut),
-                FadeToAsync(1, 240, Easing.CubicOut));
+                this.TranslateToAsync(0, 0, 260, Easing.CubicOut),
+                this.FadeToAsync(1, 240, Easing.CubicOut));
         }
     }
 
@@ -209,8 +209,8 @@ public partial class CareerDetailPage : ContentPage
             // complete a longer slide/fade so the career change is perceptible.
             var offset = direction == SwipeDirection.Left ? -Width * 0.12 : Width * 0.12;
             await Task.WhenAll(
-                TranslateToAsync(offset, 0, 150, Easing.CubicIn),
-                FadeToAsync(0.88, 150, Easing.CubicIn));
+                this.TranslateToAsync(offset, 0, 150, Easing.CubicIn),
+                this.FadeToAsync(0.88, 150, Easing.CubicIn));
 
             _pendingEntryOffset = direction == SwipeDirection.Left
                 ? Math.Max(Width * 0.12, 36)
