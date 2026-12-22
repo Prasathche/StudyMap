@@ -10,6 +10,8 @@ public class Career
 
 	public string Category { get; set; } = string.Empty;
 
+	public List<string> AdditionalPathways { get; set; } = [];
+
 	public string DisplayCategory => Category switch
 	{
 		"Arts" => "Arts & Creative Studies",
