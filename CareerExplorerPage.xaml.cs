@@ -101,6 +101,10 @@ public partial class CareerExplorerPage : ContentPage
     private async void OnCareerTapped(object? sender, TappedEventArgs e)
     {
         if (e.Parameter is not Career career) return;
+
+        // Preserve the exact ordering/filtering currently shown in Explorer
+        // so detail-page swipes follow the same sequence as the list.
+        CareerDetailPage.SetSwipeOrder(_filteredCareers);
         await Shell.Current.GoToAsync($"{nameof(CareerDetailPage)}?careerId={Uri.EscapeDataString(career.Id)}");
     }
 
