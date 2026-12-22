@@ -9174,5 +9174,1405 @@
       "Creative Studio",
       "Independently"
     ]
+  },
+  {
+    "Id": "career-illustrator",
+    "Name": "Illustrator",
+    "SearchAliases": [],
+    "Description": "Create original illustrations for books, editorial media, advertising, publishing and digital products.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹2-8 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "B.Des/BFA Illustration, Applied Arts or Visual Communication; build a portfolio of drawing and digital illustration work.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Digital and traditional illustration",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Publishing houses",
+      "studios",
+      "media companies",
+      "freelance"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-fine-artist",
+    "Name": "Fine Artist / Painter",
+    "SearchAliases": [],
+    "Description": "Create original artworks using painting, drawing, printmaking and mixed-media techniques for exhibitions, commissions and collections.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BFA in Painting or Fine Arts is a common route; a strong portfolio and exhibition experience are important.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Painting and drawing",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Art studios",
+      "galleries",
+      "museums",
+      "freelance practice"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-art-director",
+    "Name": "Art Director",
+    "SearchAliases": [],
+    "Description": "Lead the visual direction of campaigns, publications, films and digital experiences, guiding designers and artists.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹5-20 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Communication Design, Visual Communication, Fine Arts or Advertising; build design experience before moving into art direction.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Visual leadership and creative direction",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Advertising agencies",
+      "design studios",
+      "media companies",
+      "film production"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-textile-designer",
+    "Name": "Textile Designer",
+    "SearchAliases": [],
+    "Description": "Develop patterns, prints, textures and materials for apparel, furnishings and lifestyle products.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "B.Des Textile Design or a related textile/fashion programme; learn fabric, colour, print and production techniques.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Textile design and surface development",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Textile mills",
+      "fashion brands",
+      "home furnishing companies",
+      "design studios"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-fashion-stylist",
+    "Name": "Fashion Stylist",
+    "SearchAliases": [],
+    "Description": "Create looks and coordinate clothing, accessories and visual themes for people, shoots, campaigns and productions.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹2-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Fashion Communication, Styling, Fashion Design or a related programme; build a portfolio through shoots and internships.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Styling and visual storytelling",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Fashion brands",
+      "magazines",
+      "advertising",
+      "film and television",
+      "freelance"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-actor-performer",
+    "Name": "Actor / Performer",
+    "SearchAliases": [],
+    "Description": "Perform in theatre, films, television, streaming productions, advertisements and live entertainment.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Formal acting or theatre training can help; build performance experience, audition skills and a showreel. No single degree is mandatory.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Acting and performance",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Theatre groups",
+      "film and television production",
+      "streaming platforms",
+      "live events"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-dancer-choreographer",
+    "Name": "Dancer / Choreographer",
+    "SearchAliases": [],
+    "Description": "Perform, teach and create dance routines for stage, screen, events and cultural productions.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Train in a chosen dance form through a recognised academy or institution; build performance and choreography experience.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Dance technique and choreography",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Dance companies",
+      "schools",
+      "film and television",
+      "event production"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-singer-musician",
+    "Name": "Singer / Musician",
+    "SearchAliases": [],
+    "Description": "Create and perform music as a vocalist or instrumentalist for recordings, concerts, films and other media.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Formal music study such as BPA or a music degree is useful but not compulsory; develop musicianship, repertoire and performance experience.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Vocal or instrumental performance",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Recording studios",
+      "orchestras",
+      "music labels",
+      "live venues",
+      "freelance"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-sound-designer",
+    "Name": "Sound Designer",
+    "SearchAliases": [],
+    "Description": "Create and shape audio elements, effects and soundscapes for films, games, theatre and digital media.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Sound Engineering, Audio Production, Music Technology or a related media programme; build a portfolio using audio tools.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Audio production and sound design",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Film and game studios",
+      "broadcast",
+      "theatre",
+      "post-production houses"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-set-designer",
+    "Name": "Set Designer",
+    "SearchAliases": [],
+    "Description": "Design physical or digital environments for theatre, film, television, exhibitions and events.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Theatre Design, Production Design, Interior Design or a related design course; gain practical set-building and production experience.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Spatial design and production planning",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Film and television studios",
+      "theatres",
+      "event companies",
+      "exhibition agencies"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-makeup-artist",
+    "Name": "Makeup Artist",
+    "SearchAliases": [],
+    "Description": "Apply makeup for everyday clients, fashion shoots, weddings, theatre, film and television productions.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Complete professional makeup training and build a portfolio; specialist hygiene and product knowledge are essential.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Makeup techniques and client communication",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Salons",
+      "bridal services",
+      "fashion",
+      "film and television",
+      "freelance"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-motion-graphics-designer",
+    "Name": "Motion Graphics Designer",
+    "SearchAliases": [],
+    "Description": "Create animated graphics, titles, explainers and visual effects for advertising, films, broadcasts and digital content.",
+    "Category": "Arts",
+    "Icon": "🎨",
+    "AccentColor": "#7B1FA2",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Animation, Motion Design, Visual Communication or Multimedia; develop skills in animation and compositing software.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Motion design and animation",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Creative agencies",
+      "broadcast",
+      "production houses",
+      "digital media"
+    ],
+    "RoadmapSteps": [
+      "Explore the relevant creative subjects and build foundational skills in Classes 11–12.",
+      "Complete a relevant degree, diploma or professional training programme and develop a portfolio.",
+      "Gain practical experience through internships, projects, performances or client work."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Creative Arts",
+      "Design and Media"
+    ],
+    "Interests": [
+      "Art",
+      "Design",
+      "Creative expression"
+    ],
+    "PreferredSubjects": [
+      "Fine Arts",
+      "Design",
+      "Media Studies"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-anthropologist",
+    "Name": "Anthropologist",
+    "SearchAliases": [],
+    "Description": "Study human societies, cultures, communities and social change through qualitative and quantitative research.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/BSW/BA Anthropology or related social-science degree, followed by MA for many research and specialist roles.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Ethnographic research and cultural analysis",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Universities",
+      "research organisations",
+      "museums",
+      "NGOs",
+      "public-sector projects"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-geographer",
+    "Name": "Geographer",
+    "SearchAliases": [],
+    "Description": "Study places, environments, populations and spatial patterns, often using mapping and geographic information systems.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/BSc Geography; GIS, remote sensing and data skills improve opportunities. Some technical roles prefer postgraduate study.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Geospatial analysis and research",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Planning agencies",
+      "GIS firms",
+      "government",
+      "research institutions",
+      "environmental organisations"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-urban-planner",
+    "Name": "Urban Planner",
+    "SearchAliases": [],
+    "Description": "Plan land use, transport, housing and public spaces to support sustainable and inclusive towns and cities.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹4-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Bachelor's or master's in Planning, Urban Planning or a related field; check programme recognition and eligibility requirements.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Urban policy and spatial planning",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Urban local bodies",
+      "planning authorities",
+      "consultancies",
+      "development agencies"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-international-relations-specialist",
+    "Name": "International Relations Specialist",
+    "SearchAliases": [],
+    "Description": "Research international affairs, foreign policy, diplomacy, security and global cooperation for organisations and institutions.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹4-15 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA International Relations, Political Science, Economics or History; postgraduate study and language skills can be valuable.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Global affairs and policy research",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Think tanks",
+      "research organisations",
+      "government",
+      "international NGOs",
+      "consulting"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-human-rights-specialist",
+    "Name": "Human Rights Specialist",
+    "SearchAliases": [],
+    "Description": "Support human-rights research, advocacy, programme delivery and policy work with communities and institutions.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/MA Human Rights, Law, Social Work, Political Science or related fields; field experience and research skills are valuable.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Rights-based research and advocacy",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "NGOs",
+      "legal aid organisations",
+      "international agencies",
+      "research institutes"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-criminologist",
+    "Name": "Criminologist",
+    "SearchAliases": [],
+    "Description": "Research crime, criminal behaviour, justice systems and crime prevention to inform policy and practice.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/MA Criminology, Sociology, Psychology or Criminal Justice; research methods and statistics are useful.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Criminology and social research",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Universities",
+      "research organisations",
+      "policy bodies",
+      "correctional and justice programmes"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-forensic-psychologist",
+    "Name": "Forensic Psychologist",
+    "SearchAliases": [],
+    "Description": "Apply psychological knowledge to questions involving courts, corrections, victims, offenders and the justice system.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹4-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study Psychology at undergraduate level, then pursue relevant postgraduate forensic psychology training and supervised experience; role requirements vary.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Psychological assessment and forensic research",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Universities",
+      "research centres",
+      "correctional settings",
+      "specialist assessment services"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-development-professional",
+    "Name": "Development Professional",
+    "SearchAliases": [],
+    "Description": "Design, implement and evaluate programmes addressing education, livelihoods, public health, inclusion and community development.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/BSW/BA Sociology, Economics, Political Science or related degree; an MA in Development Studies or Public Policy can support progression.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Programme management and community engagement",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "NGOs",
+      "foundations",
+      "development agencies",
+      "CSR teams",
+      "government projects"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-social-science-research-analyst",
+    "Name": "Research Analyst – Social Sciences",
+    "SearchAliases": [],
+    "Description": "Collect and analyse social, demographic and policy data to produce evidence for research, public programmes and decision-making.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/BSc Sociology, Economics, Political Science, Psychology or related subject; develop research methods, statistics and data-analysis skills.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Research methods and data analysis",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Think tanks",
+      "universities",
+      "survey organisations",
+      "consultancies",
+      "public agencies"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-linguist",
+    "Name": "Linguist",
+    "SearchAliases": [],
+    "Description": "Study language structure, meaning, variation and development, supporting research, language technology and education.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-12 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/MA Linguistics or a related language degree; computational linguistics roles may require programming and statistics.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Language analysis and research",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Universities",
+      "language technology firms",
+      "research institutes",
+      "publishing"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-translator-interpreter",
+    "Name": "Translator / Interpreter",
+    "SearchAliases": [],
+    "Description": "Translate written material or interpret spoken communication between languages while preserving meaning and context.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "Variable",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study languages, translation or interpretation; strong proficiency in at least two languages and domain knowledge are essential.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Multilingual communication and translation",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Translation agencies",
+      "courts",
+      "hospitals",
+      "media",
+      "international organisations",
+      "freelance"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-archivist",
+    "Name": "Archivist",
+    "SearchAliases": [],
+    "Description": "Preserve, organise and provide access to historical records, manuscripts, photographs and institutional documents.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-9 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "Study History or Library and Information Science; postgraduate archival studies and practical records-management training are useful.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Records preservation and cataloguing",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Archives",
+      "libraries",
+      "universities",
+      "museums",
+      "government departments"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
+  },
+  {
+    "Id": "career-museum-curator",
+    "Name": "Museum Curator",
+    "SearchAliases": [],
+    "Description": "Research, care for and interpret collections, and develop exhibitions and public learning programmes.",
+    "Category": "Humanities",
+    "Icon": "📚",
+    "AccentColor": "#455A64",
+    "IsPopular": false,
+    "SalaryRangeIndia": "₹3-10 LPA",
+    "FutureDemand": "Moderate",
+    "EducationPath": "BA/MA History, Archaeology, Art History, Anthropology or Museum Studies; collection and research experience are important.",
+    "EntranceExams": [],
+    "KeySkills": [
+      "Collection research and exhibition development",
+      "Communication",
+      "Research and problem-solving",
+      "Portfolio or practical experience"
+    ],
+    "Workplaces": [
+      "Museums",
+      "galleries",
+      "heritage organisations",
+      "universities",
+      "cultural institutions"
+    ],
+    "RoadmapSteps": [
+      "Choose relevant humanities or social-science subjects in Classes 11–12.",
+      "Complete a relevant undergraduate degree; pursue postgraduate study where the role requires it.",
+      "Build research, fieldwork or professional experience and pursue suitable entry-level opportunities."
+    ],
+    "SalaryInsights": [
+      "Earnings vary by experience, location, employer and portfolio or specialisation.",
+      "Freelance and project-based income can vary significantly."
+    ],
+    "TopColleges": [],
+    "CareerCategories": [
+      "Humanities",
+      "Social Sciences"
+    ],
+    "Interests": [
+      "Society",
+      "Research",
+      "Culture and public affairs"
+    ],
+    "PreferredSubjects": [
+      "History",
+      "Political Science",
+      "Sociology",
+      "Psychology"
+    ],
+    "WorkStyles": [
+      "Creative work",
+      "Research",
+      "Communication"
+    ]
   }
 ]
