@@ -230,12 +230,20 @@ public partial class CareerDetailPage : ContentPage
         }
         finally
         {
-            TranslationX = 0;
-            Opacity = 1;
+            ResetPageCardTransform();
             _isNavigatingBySwipe = false;
         }
     }
 
+    private void ResetPageCardTransform()
+    {
+        PageRoot.CancelAnimations();
+        PageRoot.TranslationX = 0;
+        PageRoot.TranslationY = 0;
+        PageRoot.Rotation = 0;
+        PageRoot.Scale = 1;
+        PageRoot.Opacity = 1;
+    }
     // ── Hero UI ───────────────────────────────────────────────────────
     private void UpdateHeroUI(Career career)
     {
@@ -632,7 +640,10 @@ public partial class CareerDetailPage : ContentPage
 
     private async void OnBackTapped(object? sender, EventArgs e)
     {
-        await Shell.Current.GoToAsync("..");
+        // Clear any card-swipe transforms before returning to Career Explorer.
+        // This prevents a partially translated/scaled page from being retained.
+        ResetPageCardTransform();
+        await Shell.Current.GoToAsync("..", false);
     }
 
     private async void OnRelatedCareerTapped(object? sender, TappedEventArgs e)
