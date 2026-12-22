@@ -128,7 +128,7 @@ public partial class CareerExplorerPage : ContentPage
     {
         var filtered = _allCareers
             .Where(career =>
-                (_selectedCategory == "All" || career.Category.Equals(_selectedCategory, StringComparison.OrdinalIgnoreCase)) &&
+                (_selectedCategory == "All" || career.Category.Equals(_selectedCategory, StringComparison.OrdinalIgnoreCase) || career.AdditionalPathways.Any(p => p.Equals(_selectedCategory, StringComparison.OrdinalIgnoreCase))) &&
                 (string.IsNullOrWhiteSpace(_searchText) ||
                  career.Name.Contains(_searchText, StringComparison.OrdinalIgnoreCase) ||
                  career.Description.Contains(_searchText, StringComparison.OrdinalIgnoreCase) ||
